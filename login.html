@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log In</title>
+
+  <!-- fonts from google fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+
+  <!-- the taxi and road picture is the background of this div (see style.css) -->
+  <div class="page">
+
+    <div class="login-card">
+      <h1>BUCKLE UP!</h1>
+      <p class="subtitle">log in to continue</p>
+
+      <form id="loginForm">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username">
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password">
+
+        <a href="#" class="forgot">Forgot Password?</a>
+
+        <!-- error message shows here when something is wrong -->
+        <p id="errorMsg"></p>
+
+        <button type="submit">LOG IN</button>
+      </form>
+
+      <div class="signup-row">
+        <span class="line"></span>
+        <p>Don't have an account? <a href="register.html">Sign up</a></p>
+        <span class="line"></span>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

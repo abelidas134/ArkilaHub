@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Select a Vehicle | ArkilaHub</title>
+
+  <!-- fonts from google fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/browse-vehicles.css">
+</head>
+<body>
+
+  <!-- top bar (stays on top when scrolling) -->
+  <header class="topbar">
+    <a href="#" class="brand">ARKILAHUB</a>
+
+    <div class="profile">
+      <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true">
+        <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 4a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7Zm0 14a8 8 0 0 1-6-2.7C6.1 15.7 9.4 15 12 15s5.9.7 6 2.3A8 8 0 0 1 12 20Z"/>
+      </svg>
+      <span>Profile Name</span>
+    </div>
+  </header>
+
+
+  <form class="searchbar" action="" method="get">
+    <div class="search-box">
+      <button type="submit" class="search-icon" aria-label="Search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+          <circle cx="10" cy="10" r="6"/><path d="M15 15l5 5"/>
+        </svg>
+      </button>
+      <input type="text" name="search" placeholder="Search" autocomplete="off">
+    </div>
+  </form>
+
+  <main class="content">
+    <h1>SELECT A VEHICLE</h1>
+
+    <!-- the cars are loaded here by browse-vehicles.js (from the database) -->
+    <div id="carList"></div>
+
+  </main>
+
+  <script src="js/store.js"></script>
+  <script src="js/browse-vehicles.js"></script>
+</body>
+</html>
