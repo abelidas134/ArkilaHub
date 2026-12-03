@@ -23,7 +23,7 @@ body {
 .page {
   min-height: 100vh;
   background-color: var(--cream);
-  background-image: url("images/taxi-road.png");
+  background-image: url("../images/taxi-road.png");
   background-repeat: no-repeat;
   background-position: left center;
   background-size: auto 100%;
