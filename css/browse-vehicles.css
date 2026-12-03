@@ -1,12 +1,5 @@
 /* ===== Browse Vehicles Page ===== */
 
-/* colors i used (so its easy to change later) */
-:root {
-  --yellow: #ffc300;
-  --maroon: #4a1010;
-  --cream: #f8f4d8;
-}
-
 * {
   box-sizing: border-box;
   margin: 0;
@@ -15,13 +8,13 @@
 
 body {
   font-family: "Poppins", sans-serif;
-  background-color: var(--cream);
-  color: var(--maroon);
+  background-color: #f8f4d8;
+  color: #4a1010;
 }
 
 /* ===== TOP BAR ===== */
 .topbar {
-  position: sticky;      /* stays at the top while scrolling */
+  position: sticky;
   top: 0;
   z-index: 20;
   height: 82px;
@@ -29,35 +22,34 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background-color: var(--maroon);
+  background-color: #4a1010;
 }
 
 .brand {
   font-family: "Archivo Black", sans-serif;
   font-size: 36px;
-  color: var(--yellow);
+  color: #ffc300;
   text-decoration: none;
 }
 
 .profile {
   display: flex;
   align-items: center;
-  gap: 14px;
-  color: #fff;
-  font-size: 18px;
-  font-weight: 500;
   margin-right: 40px;
+  color: white;
+  font-size: 18px;
 }
 
 .profile svg {
   width: 38px;
   height: 38px;
+  margin-right: 12px;
 }
 
 /* ===== SEARCH BAR ===== */
 .searchbar {
   position: sticky;
-  top: 82px;             /* same as the height of the topbar */
+  top: 82px;           
   z-index: 10;
   padding: 7px 20px;
   background-color: #f8f8f8;
@@ -67,7 +59,6 @@ body {
 .search-box {
   display: flex;
   align-items: center;
-  gap: 10px;
   width: 450px;
   max-width: 100%;
   height: 44px;
@@ -79,16 +70,16 @@ body {
 }
 
 .search-icon {
-  padding: 0;
-  border: none;
-  cursor: pointer;
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 26px;
   height: 26px;
-  flex-shrink: 0;
-  background-color: var(--maroon);
+  margin-right: 10px;
+  background-color: #4a1010;
+  border: none;
   border-radius: 50%;
+  cursor: pointer;
 }
 
 .search-icon svg {
@@ -100,14 +91,10 @@ body {
   width: 100%;
   border: none;
   outline: none;
-  background: transparent;
-  font-family: inherit;
+  background: none;
+  font-family: "Poppins", sans-serif;
   font-size: 15px;
-  color: var(--maroon);
-}
-
-.search-box:focus-within {
-  border-color: var(--maroon);
+  color: #4a1010;
 }
 
 /* ===== CONTENT ===== */
@@ -121,14 +108,7 @@ body {
 .content h1 {
   font-family: "Archivo Black", sans-serif;
   font-size: 38px;
-  line-height: 1.1;
   margin-bottom: 8px;
-}
-
-.no-results {
-  text-align: center;
-  font-size: 18px;
-  padding: 50px 0;
 }
 
 /* ===== CAR CARD ===== */
@@ -137,41 +117,34 @@ body {
   align-items: center;
   height: 105px;
   margin-bottom: 45px;
-  border: 1.5px solid var(--maroon);
-  background: linear-gradient(90deg, var(--yellow) 40%, #fff 100%);
+  border: 1.5px solid #4a1010;
+  background: linear-gradient(to right, #ffc300 40%, white);
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.25);
 }
 
-/* picture box with the cut corners */
+/* white box for the car picture */
 .car-img {
-  position: relative;
   width: 205px;
   height: 107px;
-  margin: 0 0 0 -2px;
-  flex-shrink: 0;
-  background-color: var(--maroon);   /* this is the border color */
-  border-radius: 24px;
-  clip-path: polygon(0 0, 82% 0, 100% 28%, 100% 100%, 18% 100%, 0 72%);
+  margin-left: -2px;
+  background-color: white;
+  border: 2px solid #4a1010;
+  border-radius: 25px 45px 25px 45px;
 }
 
+/* this one just centers the picture */
 .car-img-inner {
-  position: absolute;
-  inset: 2px;                        /* border thickness */
-  display: grid;
-  place-items: center;
-  background-color: #fff;
-  border-radius: 22px;
-  clip-path: polygon(0 0, 82% 0, 100% 28%, 100% 100%, 18% 100%, 0 72%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
 }
 
-.car-img img {
-  width: 82%;
-  height: auto;
-  max-height: 85%;
-  object-fit: contain;
+.car-img-inner img {
+  width: 85%;
 }
 
-/* name + specs */
+/* car name and details */
 .car-info {
   flex: 1;
   padding-left: 25px;
@@ -180,39 +153,35 @@ body {
 .car-info h2 {
   font-size: 19px;
   font-weight: 700;
-  line-height: 1.2;
 }
 
 .car-info .model {
   font-size: 13px;
-  font-weight: 500;
   margin-bottom: 22px;
 }
 
 .specs {
-  display: flex;
-  align-items: center;
-  gap: 14px;
   font-size: 12px;
-  font-weight: 500;
 }
 
-.specs .divider {
+.specs span {
+  margin-right: 12px;
+}
+
+.divider {
   font-weight: 400;
 }
 
 /* price */
 .car-price {
   width: 110px;
-  text-align: center;
   margin-right: 20px;
+  text-align: center;
 }
 
 .car-price strong {
   display: block;
   font-size: 20px;
-  font-weight: 700;
-  line-height: 1.2;
 }
 
 .car-price span {
@@ -221,28 +190,26 @@ body {
 
 /* rent button */
 .rent-btn {
-  display: grid;
-  place-items: center;
-  text-decoration: none;
+  display: block;
   width: 108px;
   height: 32px;
   margin-right: 8px;
-  font-family: inherit;
+  line-height: 32px;
+  text-align: center;
+  text-decoration: none;
   font-size: 16px;
   font-weight: 700;
-  color: #000;
+  color: black;
   background-color: #ffbf00;
-  border: none;
   border-radius: 6px;
-  cursor: pointer;
 }
 
 .rent-btn:hover {
-  background-color: var(--maroon);
-  color: var(--yellow);
+  background-color: #4a1010;
+  color: #ffc300;
 }
 
-/* ===== for smaller screens ===== */
+/* ===== for phones ===== */
 @media (max-width: 700px) {
   .topbar {
     padding: 0 16px;
@@ -261,28 +228,21 @@ body {
     font-size: 28px;
   }
 
-  /* card becomes taller and stacked */
   .car-card {
     flex-wrap: wrap;
     height: auto;
-    padding: 0 0 14px 0;
+    padding-bottom: 14px;
     margin-bottom: 25px;
   }
 
   .car-img {
     width: 100%;
     height: 130px;
-    margin: 0;
+    margin-left: 0;
     border-radius: 0;
-    clip-path: none;
   }
 
-  .car-img-inner {
-    border-radius: 0;
-    clip-path: none;
-  }
-
-  .car-img img {
+  .car-img-inner img {
     width: auto;
     height: 100%;
   }
@@ -297,9 +257,9 @@ body {
   }
 
   .car-price {
+    flex: 1;
     margin: 12px 0 0 16px;
     text-align: left;
-    flex: 1;
   }
 
   .rent-btn {
