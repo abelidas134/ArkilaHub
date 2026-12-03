@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Select a Vehicle | ArkilaHub</title>
+
+  <!-- fonts from google fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/browse-vehicles.css">
+</head>
+<body>
+
+  <!-- top bar (stays on top when scrolling) -->
+  <header class="topbar">
+    <a href="#" class="brand">ARKILAHUB</a>
+
+    <div class="profile">
+      <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true">
+        <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 4a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7Zm0 14a8 8 0 0 1-6-2.7C6.1 15.7 9.4 15 12 15s5.9.7 6 2.3A8 8 0 0 1 12 20Z"/>
+      </svg>
+      <!-- BACKEND: put the logged in user's name here -->
+      <span>Profile Name</span>
+    </div>
+  </header>
+
+  <!-- search bar (also stays on top) -->
+  <!-- BACKEND: the form sends ?search=keyword to this same page (GET). Filter the cars using that keyword. -->
+  <form class="searchbar" action="" method="get">
+    <div class="search-box">
+      <button type="submit" class="search-icon" aria-label="Search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+          <circle cx="10" cy="10" r="6"/><path d="M15 15l5 5"/>
+        </svg>
+      </button>
+      <input type="text" name="search" placeholder="Search" autocomplete="off">
+    </div>
+  </form>
+
+  <!-- list of cars (the page scrolls, so you can add as many cars as you want) -->
+  <main class="content">
+    <h1>SELECT A VEHICLE</h1>
+
+    <!--
+      HOW TO EDIT / ADD A CAR
+      - Edit: change the text inside one of the car cards below.
+      - Add: copy a whole <article class="car-card"> ... </article>, paste it, change the details.
+      - Delete: remove the whole <article> block.
+      BACKEND: repeat this one card for every car in the database. The things that change are:
+        image (src), type (h2), model, transmission, seats, price, and the car_id in the Rent link.
+    -->
+
+    <!-- CAR 1 -->
+    <article class="car-card">
+      <div class="car-img">
+        <div class="car-img-inner">
+          <img src="images/car.png" alt="Toyota Wigo">
+        </div>
+      </div>
+
+      <div class="car-info">
+        <h2>Compact Hatchback</h2>
+        <p class="model">Toyota Wigo</p>
+        <div class="specs">
+          <span>⚙️ Automatic</span>
+          <span class="divider">|</span>
+          <span>👤 5 People</span>
+        </div>
+      </div>
+
+      <div class="car-price">
+        <strong>₱1,500</strong>
+        <span>a day</span>
+      </div>
+
+      <a href="booking.html?car_id=1" class="rent-btn">Rent</a>
+    </article>
+
+    <!-- CAR 2 -->
+    <article class="car-card">
+      <div class="car-img">
+        <div class="car-img-inner">
+          <img src="images/car.png" alt="Mitsubishi Mirage">
+        </div>
+      </div>
+
+      <div class="car-info">
+        <h2>Compact Hatchback</h2>
+        <p class="model">Mitsubishi Mirage</p>
+        <div class="specs">
+          <span>⚙️ Manual</span>
+          <span class="divider">|</span>
+          <span>👤 5 People</span>
+        </div>
+      </div>
+
+      <div class="car-price">
+        <strong>₱1,400</strong>
+        <span>a day</span>
+      </div>
+
+      <a href="booking.html?car_id=2" class="rent-btn">Rent</a>
+    </article>
+
+    <!-- CAR 3 -->
+    <article class="car-card">
+      <div class="car-img">
+        <div class="car-img-inner">
+          <img src="images/car.png" alt="Toyota Vios">
+        </div>
+      </div>
+
+      <div class="car-info">
+        <h2>Sedan</h2>
+        <p class="model">Toyota Vios</p>
+        <div class="specs">
+          <span>⚙️ Automatic</span>
+          <span class="divider">|</span>
+          <span>👤 5 People</span>
+        </div>
+      </div>
+
+      <div class="car-price">
+        <strong>₱1,800</strong>
+        <span>a day</span>
+      </div>
+
+      <a href="booking.html?car_id=3" class="rent-btn">Rent</a>
+    </article>
+
+    <!-- CAR 4 -->
+    <article class="car-card">
+      <div class="car-img">
+        <div class="car-img-inner">
+          <img src="images/car.png" alt="Honda City">
+        </div>
+      </div>
+
+      <div class="car-info">
+        <h2>Sedan</h2>
+        <p class="model">Honda City</p>
+        <div class="specs">
+          <span>⚙️ Automatic</span>
+          <span class="divider">|</span>
+          <span>👤 5 People</span>
+        </div>
+      </div>
+
+      <div class="car-price">
+        <strong>₱2,000</strong>
+        <span>a day</span>
+      </div>
+
+      <a href="booking.html?car_id=4" class="rent-btn">Rent</a>
+    </article>
+
+    <!-- CAR 5 -->
+    <article class="car-card">
+      <div class="car-img">
+        <div class="car-img-inner">
+          <img src="images/car.png" alt="Mitsubishi Xpander">
+        </div>
+      </div>
+
+      <div class="car-info">
+        <h2>MPV</h2>
+        <p class="model">Mitsubishi Xpander</p>
+        <div class="specs">
+          <span>⚙️ Automatic</span>
+          <span class="divider">|</span>
+          <span>👤 7 People</span>
+        </div>
+      </div>
+
+      <div class="car-price">
+        <strong>₱2,500</strong>
+        <span>a day</span>
+      </div>
+
+      <a href="booking.html?car_id=5" class="rent-btn">Rent</a>
+    </article>
+
+    <!-- CAR 6 -->
+    <article class="car-card">
+      <div class="car-img">
+        <div class="car-img-inner">
+          <img src="images/car.png" alt="Toyota Innova">
+        </div>
+      </div>
+
+      <div class="car-info">
+        <h2>MPV</h2>
+        <p class="model">Toyota Innova</p>
+        <div class="specs">
+          <span>⚙️ Manual</span>
+          <span class="divider">|</span>
+          <span>👤 8 People</span>
+        </div>
+      </div>
+
+      <div class="car-price">
+        <strong>₱2,800</strong>
+        <span>a day</span>
+      </div>
+
+      <a href="booking.html?car_id=6" class="rent-btn">Rent</a>
+    </article>
+
+    <!-- CAR 7 -->
+    <article class="car-card">
+      <div class="car-img">
+        <div class="car-img-inner">
+          <img src="images/car.png" alt="Toyota Hiace">
+        </div>
+      </div>
+
+      <div class="car-info">
+        <h2>Van</h2>
+        <p class="model">Toyota Hiace</p>
+        <div class="specs">
+          <span>⚙️ Manual</span>
+          <span class="divider">|</span>
+          <span>👤 12 People</span>
+        </div>
+      </div>
+
+      <div class="car-price">
+        <strong>₱3,500</strong>
+        <span>a day</span>
+      </div>
+
+      <a href="booking.html?car_id=7" class="rent-btn">Rent</a>
+    </article>
+
+    <!--
+      BACKEND: if the search finds nothing, show this instead of the cards:
+      <p class="no-results">No vehicles found.</p>
+    -->
+
+  </main>
+
+</body>
+</html>
