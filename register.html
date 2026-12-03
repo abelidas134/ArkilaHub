@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register</title>
+
+  <!-- fonts from google fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/register.css">
+</head>
+<body>
+
+  <!-- the traffic light, sign, road and car are all in the background image (see style.css) -->
+  <div class="page">
+
+    <div class="register-card">
+      <h1>REGISTER</h1>
+      <p class="subtitle">Create your account</p>
+
+      <form id="registerForm">
+
+        <!-- first name and last name are side by side -->
+        <div class="row">
+          <div class="field">
+            <label for="firstName">First Name</label>
+            <input type="text" id="firstName" name="firstName">
+          </div>
+          <div class="field">
+            <label for="lastName">Last Name</label>
+            <input type="text" id="lastName" name="lastName">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email">
+        </div>
+
+        <div class="field">
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username">
+        </div>
+
+        <!-- password and confirm password are side by side -->
+        <div class="row">
+          <div class="field">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password">
+          </div>
+          <div class="field">
+            <label for="confirmPassword">Confirm Password</label>
+            <input type="password" id="confirmPassword" name="confirmPassword">
+          </div>
+        </div>
+
+        <!-- error message shows here when something is wrong -->
+        <p id="errorMsg"></p>
+
+        <button type="submit">CREATE ACCOUNT</button>
+      </form>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
