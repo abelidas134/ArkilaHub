@@ -1,0 +1,183 @@
+/* ===== Log In Page ===== */
+
+/* colors i used (so its easy to change later) */
+:root {
+  --yellow: #ffc300;
+  --light-yellow: #fff8e1;
+  --maroon: #4a1010;
+  --cream: #f8f4d8;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: var(--cream);
+}
+
+/* whole screen, taxi + road image on the left side */
+.page {
+  min-height: 100vh;
+  background-color: var(--cream);
+  background-image: url("images/taxi-road.png");
+  background-repeat: no-repeat;
+  background-position: left center;
+  background-size: auto 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 12%;
+}
+
+/* the yellow box */
+.login-card {
+  width: 444px;
+  padding: 40px 0 0 0;
+  border-radius: 25px;
+  background: linear-gradient(135deg, var(--yellow) 55%, var(--light-yellow) 100%);
+  box-shadow: 0 0 80px rgba(255, 215, 80, 0.5);
+  text-align: center;
+  overflow: hidden;
+}
+
+.login-card h1 {
+  font-family: "Archivo Black", sans-serif;
+  font-size: 44px;
+  color: var(--maroon);
+  line-height: 1;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: var(--maroon);
+  margin-bottom: 25px;
+}
+
+/* form */
+form {
+  width: 325px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+label {
+  display: block;
+  font-size: 18px;
+  color: var(--maroon);
+  margin-bottom: 2px;
+}
+
+input {
+  width: 100%;
+  height: 52px;
+  margin-bottom: 8px;
+  padding: 0 14px;
+  font-family: inherit;
+  font-size: 16px;
+  background-color: #ededed;
+  border: 2px solid #b5b5b5;
+  border-radius: 12px;
+  outline: none;
+}
+
+input:focus {
+  border-color: var(--maroon);
+}
+
+.forgot {
+  display: block;
+  text-align: right;
+  font-size: 14px;
+  color: var(--maroon);
+  text-decoration: none;
+  margin-bottom: 15px;
+}
+
+.forgot:hover {
+  text-decoration: underline;
+}
+
+/* error text (hidden until there is a message) */
+#errorMsg {
+  color: #b00020;
+  font-size: 13px;
+  min-height: 18px;
+  margin-bottom: 4px;
+}
+
+button {
+  width: 100%;
+  height: 48px;
+  font-family: "Archivo Black", sans-serif;
+  font-size: 22px;
+  color: var(--cream);
+  background-color: var(--maroon);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #331010;
+}
+
+/* "Don't have an account?" part at the bottom */
+.signup-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 35px;
+  padding-bottom: 38px;
+}
+
+.signup-row p {
+  font-size: 12px;
+  color: #000;
+  padding: 0 10px;
+  white-space: nowrap;
+}
+
+.signup-row a {
+  color: #8a1c1c;
+  text-decoration: none;
+}
+
+.signup-row a:hover {
+  text-decoration: underline;
+}
+
+/* the two brown lines beside the text */
+.line {
+  flex: 1;
+  height: 3px;
+  background-color: var(--maroon);
+}
+
+/* ===== for smaller screens ===== */
+@media (max-width: 900px) {
+  .page {
+    justify-content: center;
+    padding: 20px;
+    background-position: left top;
+    background-size: cover;
+  }
+}
+
+@media (max-width: 480px) {
+  .login-card {
+    width: 100%;
+  }
+
+  form {
+    width: 85%;
+  }
+
+  .login-card h1 {
+    font-size: 36px;
+  }
+}
