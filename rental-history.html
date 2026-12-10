@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rental History | ArkilaHub</title>
+  <link rel="icon" href="images/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+  <header id="topbar"></header>
+
+  <main class="content">
+    <div class="page-head">
+      <div>
+        <h1 class="page-title">RENTAL HISTORY</h1>
+        <p class="page-sub" id="sub">Every car you have booked with ArkilaHub.</p>
+      </div>
+      <div id="customerPicker" class="hidden" style="min-width:260px">
+        <label class="label" for="customerSel">Customer</label>
+        <select id="customerSel"></select>
+      </div>
+    </div>
+
+    <div class="stats" id="stats" style="grid-template-columns:repeat(3,1fr)"></div>
+
+    <section class="panel">
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th>Booking</th><th>Vehicle</th><th>Pick-up</th><th>Return</th><th>Status</th><th class="num">Total amount</th><th></th></tr></thead>
+          <tbody id="rows"><tr><td colspan="7" class="empty">Loading…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/store.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/rental-history.js"></script>
+</body>
+</html>

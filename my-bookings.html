@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Bookings | ArkilaHub</title>
+  <link rel="icon" href="images/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+  <header id="topbar"></header>
+
+  <main class="content narrow">
+    <div class="page-head">
+      <div>
+        <h1 class="page-title">MY BOOKINGS</h1>
+        <p class="page-sub">Pay, cancel, extend or view your rental agreement.</p>
+      </div>
+      <a href="browse-vehicles.html" class="btn btn-yellow">+ New booking</a>
+    </div>
+
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div id="list"><p class="empty">Loading…</p></div>
+  </main>
+
+  <!-- cancel booking -->
+  <div class="modal-backdrop" id="cancelModal">
+    <form class="modal" id="cancelForm" role="dialog" aria-modal="true" aria-labelledby="cancelTitle">
+      <div class="modal-head">
+        <h2 id="cancelTitle">Cancel booking?</h2>
+        <button type="button" class="modal-close" data-close aria-label="Close">×</button>
+      </div>
+      <p id="cancelText" style="margin-bottom:14px"></p>
+      <div class="field">
+        <label for="cancelReason">Reason (optional)</label>
+        <select id="cancelReason">
+          <option>Change of travel plans</option>
+          <option>Found another vehicle</option>
+          <option>Booked the wrong dates</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <p class="form-error" id="cancelError"></p>
+      <div class="form-actions">
+        <button type="button" class="btn btn-outline" data-close>Keep booking</button>
+        <button type="submit" class="btn btn-danger">Cancel booking</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- request extension (FR-BKG-07) -->
+  <div class="modal-backdrop" id="extendModal">
+    <form class="modal" id="extendForm" role="dialog" aria-modal="true" aria-labelledby="extendTitle">
+      <div class="modal-head">
+        <h2 id="extendTitle">Extend rental</h2>
+        <button type="button" class="modal-close" data-close aria-label="Close">×</button>
+      </div>
+      <p class="muted" style="margin-bottom:14px">The system checks if the car is free and approves or declines right away.</p>
+      <dl class="kv" style="margin-bottom:14px">
+        <dt>Current return</dt><dd id="extCurrent"></dd>
+      </dl>
+      <div class="field">
+        <label for="extDate">New return date &amp; time</label>
+        <input type="datetime-local" id="extDate" required>
+      </div>
+      <p class="small muted" id="extCost" style="margin-top:8px"></p>
+      <p class="form-error" id="extError"></p>
+      <div id="extResult"></div>
+      <div class="form-actions">
+        <button type="button" class="btn btn-outline" data-close>Close</button>
+        <button type="submit" class="btn btn-primary" id="extSubmit">Request extension</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/my-bookings.js"></script>
+</body>
+</html>

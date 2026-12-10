@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | ArkilaHub</title>
+  <link rel="icon" href="images/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+  <div class="shell">
+    <aside id="sidebar"></aside>
+    <div class="shell-main">
+      <main class="content">
+
+        <div class="page-head">
+          <div>
+            <h1 class="page-title">DASHBOARD</h1>
+            <p class="page-sub" id="today"></p>
+          </div>
+          <a href="all-bookings.html" class="btn btn-outline">View all bookings</a>
+        </div>
+
+        <!-- FR-RPT-01 -->
+        <div class="stats" id="stats"></div>
+
+        <div class="dash-grid">
+          <section class="panel">
+            <div class="panel-head"><h2 class="panel-title">Pick-ups in the next 3 days</h2></div>
+            <ul class="list-rows" id="pickups"></ul>
+          </section>
+          <section class="panel">
+            <div class="panel-head"><h2 class="panel-title">Returns due &amp; overdue</h2></div>
+            <ul class="list-rows" id="returns"></ul>
+          </section>
+        </div>
+
+        <div class="dash-grid" style="grid-template-columns:1fr 2fr">
+          <section class="panel">
+            <h2 class="panel-title">Fleet status</h2>
+            <div class="fleet-bar" id="fleetBar"></div>
+            <div class="legend" id="fleetLegend"></div>
+            <a href="fleet.html" class="btn btn-outline btn-sm" style="margin-top:16px">Open fleet list</a>
+          </section>
+          <section class="panel">
+            <h2 class="panel-title">Latest bookings</h2>
+            <div class="table-wrap">
+              <table class="data">
+                <thead><tr><th>Booking</th><th>Customer</th><th>Vehicle</th><th>Pick-up</th><th>Status</th></tr></thead>
+                <tbody id="recent"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/admin-common.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

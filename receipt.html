@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Receipt | ArkilaHub</title>
+  <link rel="icon" href="images/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+  <header id="topbar"></header>
+
+  <main class="content narrow">
+    <div class="doc-toolbar no-print">
+      <span id="backBtn"></span>
+      <button class="btn btn-primary" onclick="window.print()">Print / Download PDF</button>
+    </div>
+    <article class="doc" id="doc"><p class="empty">Loading…</p></article>
+  </main>
+
+  <script src="js/store.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/receipt.js"></script>
+</body>
+</html>

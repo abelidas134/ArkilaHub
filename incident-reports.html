@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Incident Reports | ArkilaHub</title>
+  <link rel="icon" href="images/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+  <div class="shell">
+    <aside id="sidebar"></aside>
+    <div class="shell-main">
+      <main class="content">
+
+        <div class="page-head">
+          <div>
+            <h1 class="page-title">INCIDENT REPORTS</h1>
+            <p class="page-sub">Accidents and incidents recorded by staff.</p>
+          </div>
+          <a href="incident-report.html" class="btn btn-primary">+ New report</a>
+        </div>
+
+        <div class="stats" id="stats" style="grid-template-columns:repeat(3,1fr)"></div>
+
+        <section class="panel">
+          <div class="toolbar">
+            <div class="grow search-input"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#451010"/><circle cx="11" cy="11" r="4.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M14.5 14.5L18 18" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="q" placeholder="Search vehicle, booking, customer or description" aria-label="Search incidents"></div>
+            <input type="date" id="from" aria-label="From">
+            <input type="date" id="to" aria-label="To">
+          </div>
+          <div class="table-wrap">
+            <table class="data">
+              <thead><tr><th>Date</th><th>Vehicle</th><th>Booking</th><th>Description</th><th class="num">Est. cost</th><th>Reported by</th></tr></thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/admin-common.js"></script>
+  <script src="js/incident-reports.js"></script>
+</body>
+</html>

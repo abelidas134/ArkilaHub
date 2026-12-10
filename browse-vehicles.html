@@ -4,47 +4,88 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Select a Vehicle | ArkilaHub</title>
-
-  <!-- fonts from google fonts -->
+  <link rel="icon" href="images/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="css/browse-vehicles.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
 
-  <!-- top bar (stays on top when scrolling) -->
-  <header class="topbar">
-    <a href="#" class="brand">ARKILAHUB</a>
+  <header id="topbar"></header>
 
-    <div class="profile">
-      <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true">
-        <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 4a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7Zm0 14a8 8 0 0 1-6-2.7C6.1 15.7 9.4 15 12 15s5.9.7 6 2.3A8 8 0 0 1 12 20Z"/>
-      </svg>
-      <span>Profile Name</span>
-    </div>
-  </header>
-
-
-  <form class="searchbar" action="" method="get">
+  <!-- search strip from the design -->
+  <form class="searchbar" id="searchForm" role="search">
     <div class="search-box">
-      <button type="submit" class="search-icon" aria-label="Search">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
-          <circle cx="10" cy="10" r="6"/><path d="M15 15l5 5"/>
-        </svg>
-      </button>
-      <input type="text" name="search" placeholder="Search" autocomplete="off">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#451010"/><circle cx="11" cy="11" r="4.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M14.5 14.5L18 18" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+      <input type="search" id="search" placeholder="Search" autocomplete="off" aria-label="Search vehicles">
     </div>
   </form>
 
-  <main class="content">
-    <h1>SELECT A VEHICLE</h1>
+  <main class="content narrow">
+    <h1 class="page-title">SELECT A VEHICLE</h1>
+    <p class="page-sub">Pick your dates to see which cars are free.</p>
 
-    <!-- the cars are loaded here by browse-vehicles.js (from the database) -->
-    <div id="carList"></div>
+    <!-- FR-BKG-01 filters -->
+    <form class="filters" id="filters">
+      <div class="field date">
+        <label for="from">Pick-up date &amp; time</label>
+        <input type="datetime-local" id="from" name="from">
+      </div>
+      <div class="field date">
+        <label for="to">Return date &amp; time</label>
+        <input type="datetime-local" id="to" name="to">
+      </div>
+      <div class="field wide">
+        <label for="type">Type</label>
+        <select id="type" name="type">
+          <option value="">All types</option>
+          <option>Compact Hatchback</option>
+          <option>Sedan</option>
+          <option>MPV</option>
+          <option>SUV</option>
+          <option>Van</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="seats">Seats</label>
+        <select id="seats" name="seats">
+          <option value="">Any</option>
+          <option value="5">5+</option>
+          <option value="7">7+</option>
+          <option value="10">10+</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="transmission">Transmission</label>
+        <select id="transmission" name="transmission">
+          <option value="">Any</option>
+          <option>Automatic</option>
+          <option>Manual</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="maxPrice">Max price / day</label>
+        <select id="maxPrice" name="maxPrice">
+          <option value="">Any</option>
+          <option value="1500">₱1,500</option>
+          <option value="2000">₱2,000</option>
+          <option value="3000">₱3,000</option>
+          <option value="4000">₱4,000</option>
+        </select>
+      </div>
+      <button type="button" class="btn btn-outline" id="clearFilters">Clear</button>
+    </form>
 
+    <p class="result-count" id="resultCount"></p>
+
+    <!-- cars are added here by browse-vehicles.js -->
+    <div id="carList"><p class="empty">Loading vehicles…</p></div>
   </main>
 
   <script src="js/store.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
   <script src="js/browse-vehicles.js"></script>
 </body>
 </html>

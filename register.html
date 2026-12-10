@@ -3,66 +3,114 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Register</title>
-
-  <!-- fonts from google fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="css/register.css">
+  <title>Register | ArkilaHub</title>
+  <link rel="icon" href="images/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/auth.css">
 </head>
 <body>
 
+  <!-- traffic light, road and yellow car are the background (see auth.css) -->
+  <main class="auth-page scene-register">
 
-  <div class="page">
-
-    <div class="register-card">
+    <div class="auth-card register-card">
       <h1>REGISTER</h1>
       <p class="subtitle">Create your account</p>
 
-      <form id="registerForm">
+      <!-- FR-ACC-01 fields -->
+      <form id="registerForm" novalidate>
+        <div class="form-grid">
 
-    
-        <div class="row">
           <div class="field">
             <label for="firstName">First Name</label>
-            <input type="text" id="firstName" name="firstName">
+            <input type="text" id="firstName" name="first_name" autocomplete="given-name">
           </div>
           <div class="field">
             <label for="lastName">Last Name</label>
-            <input type="text" id="lastName" name="lastName">
+            <input type="text" id="lastName" name="last_name" autocomplete="family-name">
           </div>
-        </div>
 
-        <div class="field">
-          <label for="email">Email Address</label>
-          <input type="email" id="email" name="email">
-        </div>
+          <div class="field">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" autocomplete="email">
+          </div>
+          <div class="field">
+            <label for="phone">Mobile Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="09XX XXX XXXX" autocomplete="tel">
+          </div>
 
-        <div class="field">
-          <label for="username">Username</label>
-          <input type="text" id="username" name="username">
-        </div>
-
-        <div class="row">
           <div class="field">
             <label for="password">Password</label>
-            <input type="password" id="password" name="password">
+            <div class="pw-wrap">
+              <input type="password" id="password" name="password" autocomplete="new-password">
+              <button type="button" class="pw-toggle" aria-label="Show password" data-for="password"></button>
+            </div>
+            <div class="pw-meter" id="meter"><span></span></div>
+            <p class="pw-hint">At least 8 characters with letters and numbers.</p>
           </div>
           <div class="field">
             <label for="confirmPassword">Confirm Password</label>
-            <input type="password" id="confirmPassword" name="confirmPassword">
+            <input type="password" id="confirmPassword" name="confirm_password" autocomplete="new-password">
+          </div>
+
+          <p class="section-label">Driver's License</p>
+          <div class="field">
+            <label for="licenseNo">LTO Driver's License No.</label>
+            <input type="text" id="licenseNo" name="license_no" placeholder="N01-23-456789">
+          </div>
+          <div class="field">
+            <label for="licenseExpiry">License Expiry Date</label>
+            <input type="date" id="licenseExpiry" name="license_expiry">
+          </div>
+
+          <p class="section-label">Address</p>
+          <div class="field">
+            <label for="region">Region</label>
+            <select id="region" name="region"><option value="">Loading…</option></select>
+          </div>
+          <div class="field">
+            <label for="province">Province</label>
+            <select id="province" name="province" disabled><option value="">Select region first</option></select>
+          </div>
+          <div class="field">
+            <label for="city">City / Municipality</label>
+            <select id="city" name="city" disabled><option value="">Select province first</option></select>
+          </div>
+          <div class="field">
+            <label for="barangay">Barangay</label>
+            <select id="barangay" name="barangay" disabled><option value="">Select city first</option></select>
+          </div>
+          <div class="field full">
+            <label for="street">House No. / Street</label>
+            <input type="text" id="street" name="street" autocomplete="address-line1">
           </div>
         </div>
 
-        <p id="errorMsg"></p>
+        <!-- NFR-06: Data Privacy Act consent -->
+        <label class="check">
+          <input type="checkbox" id="consent" name="consent">
+          <span>I agree that ArkilaHub may collect and use my personal information for my rentals, in line with the Data Privacy Act of 2012 (RA 10173).</span>
+        </label>
 
-        <button type="submit">CREATE ACCOUNT</button>
+        <p id="errorMsg" class="form-error" role="alert"></p>
+
+        <button type="submit" class="btn-submit">CREATE ACCOUNT</button>
       </form>
+
+      <div class="switch-row">
+        <span class="line"></span>
+        <p>Already have an account? <a href="login.html">Log in</a></p>
+        <span class="line"></span>
+      </div>
     </div>
 
-  </div>
+  </main>
 
   <script src="js/store.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth-common.js"></script>
   <script src="js/register.js"></script>
 </body>
 </html>

@@ -1,0 +1,390 @@
+/* =========================================================
+   Staff and Admin screens
+   ========================================================= */
+
+.dash-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  margin-bottom: 22px;
+}
+
+.list-rows {
+  list-style: none;
+}
+
+.list-rows li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #f0ecd4;
+}
+
+.list-rows li:last-child {
+  border-bottom: none;
+}
+
+.list-rows .thumb {
+  width: 64px;
+  height: 40px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background-color: var(--cream);
+}
+
+.list-rows .thumb img {
+  max-width: 90%;
+  max-height: 90%;
+}
+
+.list-rows .grow {
+  flex: 1;
+  min-width: 0;
+}
+
+.list-rows .grow strong {
+  display: block;
+  font-size: 14px;
+}
+
+.list-rows .grow span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* stacked bar for fleet status */
+.fleet-bar {
+  display: flex;
+  height: 16px;
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 6px 0 14px;
+  background-color: #eee;
+}
+
+.fleet-bar span {
+  height: 100%;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-size: 13px;
+}
+
+.legend i {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border-radius: 3px;
+}
+
+/* status filter chips above the fleet list */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background-color: var(--white);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--maroon);
+  cursor: pointer;
+}
+
+.chip b {
+  padding: 0 7px;
+  border-radius: 999px;
+  background-color: var(--cream);
+  font-size: 12px;
+}
+
+.chip.active {
+  border-color: var(--maroon);
+  background-color: var(--maroon);
+  color: var(--yellow);
+}
+
+.chip.active b {
+  background-color: rgba(255, 255, 255, 0.15);
+  color: var(--cream);
+}
+
+.veh-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.veh-cell img {
+  width: 70px;
+  height: 40px;
+  object-fit: contain;
+  padding: 3px;
+  border-radius: 8px;
+  background-color: var(--cream);
+}
+
+.veh-cell strong {
+  display: block;
+}
+
+/* two column work screens (pickup, return) */
+.work {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 22px;
+  align-items: start;
+}
+
+.pick-list {
+  list-style: none;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.pick-list button {
+  display: block;
+  width: 100%;
+  margin-bottom: 8px;
+  padding: 12px 14px;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background-color: var(--white);
+  font-family: inherit;
+  text-align: left;
+  color: var(--maroon);
+  cursor: pointer;
+}
+
+.pick-list button:hover {
+  border-color: var(--gold);
+}
+
+.pick-list button.active {
+  border-color: var(--maroon);
+  background-color: #fff8db;
+  box-shadow: inset 4px 0 0 var(--yellow);
+}
+
+.pick-list .top {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.pick-list strong {
+  display: block;
+  font-size: 15px;
+}
+
+.pick-list .when {
+  font-size: 12px;
+}
+
+/* fuel gauge: 8 segments */
+.fuel {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.fuel label {
+  position: relative;
+  flex: 1;
+  cursor: pointer;
+}
+
+.fuel input {
+  position: absolute;
+  opacity: 0;
+}
+
+.fuel span {
+  display: block;
+  height: 30px;
+  border-radius: 5px;
+  background-color: #ececec;
+  border: 1.5px solid #d5d5d5;
+}
+
+.fuel label.on span {
+  background-color: var(--yellow);
+  border-color: var(--gold);
+}
+
+.fuel input:focus-visible + span {
+  outline: 3px solid var(--maroon);
+}
+
+.fuel-ends {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 3px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.fuel-value {
+  min-width: 46px;
+  text-align: right;
+  font-weight: 700;
+}
+
+.checklist {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 16px;
+  margin-top: 6px;
+}
+
+.charges {
+  padding: 16px 18px;
+  border-radius: 14px;
+  background-color: var(--cream);
+}
+
+.charges .big {
+  font-family: "Archivo Black", sans-serif;
+  font-size: 28px;
+}
+
+.charges.refund .big {
+  color: var(--st-green);
+}
+
+.charges.owe .big {
+  color: var(--st-red);
+}
+
+/* simple horizontal bars for reports */
+.hbars {
+  list-style: none;
+}
+
+.hbars li {
+  display: grid;
+  grid-template-columns: 140px 1fr 120px;
+  gap: 12px;
+  align-items: center;
+  padding: 7px 0;
+  font-size: 14px;
+}
+
+.hbars .track {
+  height: 22px;
+  border-radius: 6px;
+  background-color: #f3efd9;
+  overflow: hidden;
+}
+
+.hbars .fill {
+  height: 100%;
+  border-radius: 6px;
+  background-color: var(--yellow);
+}
+
+.hbars li:first-child .fill {
+  background-color: var(--maroon);
+}
+
+.hbars .amt {
+  text-align: right;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.report-head {
+  display: none;
+}
+
+.photo-drop {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.photo-drop img {
+  width: 120px;
+  height: 70px;
+  object-fit: contain;
+  border-radius: 10px;
+  background-color: var(--cream);
+  padding: 4px;
+}
+
+@media print {
+  .report-head {
+    display: flex;
+  }
+
+  .shell .content {
+    max-width: none;
+  }
+
+  .stats {
+    grid-template-columns: repeat(4, 1fr) !important;
+  }
+}
+
+@media (max-width: 1100px) {
+  .work {
+    grid-template-columns: 1fr;
+  }
+
+  .pick-list {
+    max-height: 260px;
+  }
+}
+
+@media (max-width: 760px) {
+  .dash-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .checklist {
+    grid-template-columns: 1fr;
+  }
+
+  .hbars li {
+    grid-template-columns: 80px 1fr 90px;
+    font-size: 12px;
+  }
+}
+
+/* menu items for screens that are not built yet */
+.side-link.soon {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.side-link.soon:hover {
+  background: none;
+}
+
+.side-link.soon em {
+  margin-left: auto;
+  font-size: 10px;
+  font-style: normal;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}

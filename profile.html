@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile | ArkilaHub</title>
+  <link rel="icon" href="images/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+  <header id="topbar"></header>
+
+  <main class="content">
+    <div class="profile-layout">
+      <nav class="profile-tabs" aria-label="Profile sections">
+        <h1>MY PROFILE</h1>
+        <button class="profile-tab active" data-tab="personal">Personal Information</button>
+        <button class="profile-tab" data-tab="address">Address</button>
+        <button class="profile-tab" data-tab="license">Driver's License</button>
+        <button class="profile-tab" data-tab="password">Change Password</button>
+      </nav>
+
+      <section class="panel">
+        <div class="profile-head">
+          <div class="avatar" id="avatar"></div>
+          <div>
+            <h2 class="profile-name" id="profileName">…</h2>
+            <p class="small muted" id="memberSince"></p>
+          </div>
+        </div>
+
+        <!-- Personal Information -->
+        <form class="tab-pane" id="pane-personal" data-pane="personal">
+          <div class="form-grid">
+            <div class="field"><label for="first_name">First Name</label><input type="text" id="first_name" name="first_name"></div>
+            <div class="field"><label for="last_name">Last Name</label><input type="text" id="last_name" name="last_name"></div>
+            <div class="field"><label for="p_email">Email Address</label><input type="email" id="p_email" name="email"></div>
+            <div class="field"><label for="p_phone">Mobile Number</label><input type="tel" id="p_phone" name="phone"></div>
+          </div>
+          <p class="form-error"></p>
+          <div class="form-actions"><button class="btn btn-primary">Save changes</button></div>
+        </form>
+
+        <!-- Address -->
+        <form class="tab-pane hidden" id="pane-address" data-pane="address">
+          <div class="form-grid">
+            <div class="field"><label for="region">Region</label><select id="region" name="region"></select></div>
+            <div class="field"><label for="province">Province</label><select id="province" name="province"></select></div>
+            <div class="field"><label for="city">City / Municipality</label><select id="city" name="city"></select></div>
+            <div class="field"><label for="barangay">Barangay</label><select id="barangay" name="barangay"></select></div>
+            <div class="field full"><label for="street">House No. / Street</label><input type="text" id="street" name="street"></div>
+          </div>
+          <p class="form-error"></p>
+          <div class="form-actions"><button class="btn btn-primary">Save address</button></div>
+        </form>
+
+        <!-- Driver's License -->
+        <form class="tab-pane hidden" id="pane-license" data-pane="license">
+          <div class="form-grid">
+            <div class="field"><label for="license_no">LTO Driver's License No.</label><input type="text" id="license_no" name="license_no"></div>
+            <div class="field"><label for="license_expiry">License Expiry Date</label><input type="date" id="license_expiry" name="license_expiry"></div>
+          </div>
+          <p class="small muted" style="margin-top:10px">Bring the same license when you pick up a car. Staff will check it.</p>
+          <p class="form-error"></p>
+          <div class="form-actions"><button class="btn btn-primary">Save license</button></div>
+        </form>
+
+        <!-- Change Password -->
+        <form class="tab-pane hidden" id="pane-password" data-pane="password">
+          <div class="form-grid">
+            <div class="field full"><label for="current">Current Password</label><input type="password" id="current" name="current" autocomplete="current-password"></div>
+            <div class="field"><label for="newpw">New Password</label><input type="password" id="newpw" name="password" autocomplete="new-password"><p class="hint">At least 8 characters with letters and numbers.</p></div>
+            <div class="field"><label for="confirmpw">Confirm New Password</label><input type="password" id="confirmpw" name="confirm" autocomplete="new-password"></div>
+          </div>
+          <p class="form-error"></p>
+          <div class="form-actions"><button class="btn btn-primary">Change password</button></div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/store.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

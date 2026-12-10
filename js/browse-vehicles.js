@@ -1,107 +1,109 @@
-// - Only logged in users can see this page
-// - Shows the name of the user at the top
-// - Loads the cars from the database
-// - Search bar filters the cars
+// Select a Vehicle page
+//  - anyone can browse; logging in is only needed to book
+//  - search box + filters (FR-BKG-01)
 
-// Checks if logged in
-var user = getCurrentUser();
-if (user == null) {
-  window.location.href = 'login.html';
-} else {
-  document.querySelector('.profile span').textContent = user.full_name;
+setupTopbar('browse');
+
+var carList = document.getElementById('carList');
+var resultCount = document.getElementById('resultCount');
+var filterForm = document.getElementById('filters');
+var searchInput = document.getElementById('search');
+
+// Keep the chosen dates when moving to the booking page
+var saved = JSON.parse(sessionStorage.getItem('searchDates') || '{}');
+if (saved.from) document.getElementById('from').value = saved.from;
+if (saved.to) document.getElementById('to').value = saved.to;
+document.getElementById('from').min = toInputDateTime(new Date());
+
+function readFilters() {
+  var f = formData(filterForm);
+  f.search = searchInput.value.trim();
+  // only use the dates when both are picked
+  if (!f.from || !f.to || new Date(f.to) <= new Date(f.from)) {
+    delete f.from;
+    delete f.to;
+  }
+  Object.keys(f).forEach(function (k) { if (!f[k]) delete f[k]; });
+  return f;
 }
 
-// 2. Logout when the profile is clicked
-document.querySelector('.profile').addEventListener('click', function () {
-  var sure = confirm('Do you want to log out?');
-  if (sure == true) {
-    logoutUser();
-  }
-});
+function carCard(v, datesPicked) {
+  var free = v.status == 'Available' && (!datesPicked || v.free_on_dates);
+  var link = 'vehicle-details.html?id=' + v.vehicle_id;
 
-// 3. Load the cars from the backend
-var carList = document.getElementById('carList');
-var cards = [];
+  var action;
+  if (free) {
+    action = '<span class="rent-btn">Rent</span>';
+  } else if (v.status == 'Under Maintenance' || v.status == 'Unavailable') {
+    action = statusPill(v.status);
+  } else if (datesPicked && !v.free_on_dates) {
+    action = statusPill('Reserved') + '<div class="small" style="margin-top:4px">Booked on your dates</div>';
+  } else {
+    action = statusPill(v.status) + '<div class="small" style="margin-top:4px">Pick dates to check</div>';
+  }
+
+  return '<a class="car-card' + (free ? '' : ' not-free') + '" href="' + link + '">' +
+    '<div class="car-img"><img src="' + esc(v.photo_url) + '" alt="' + esc(v.brand + ' ' + v.model) + '" loading="lazy"></div>' +
+    '<div class="car-info">' +
+      '<h2>' + esc(v.type) + '</h2>' +
+      '<p class="model">' + esc(v.brand + ' ' + v.model) + '</p>' +
+      '<div class="specs"><span>⚙️ ' + esc(v.transmission) + '</span><span>|</span><span>👤 ' + v.seats + ' People</span></div>' +
+    '</div>' +
+    '<div class="car-price"><strong>' + peso(v.daily_rate, true) + '</strong><span>a day</span></div>' +
+    '<div class="car-action">' + action + '</div>' +
+  '</a>';
+}
 
 async function loadVehicles() {
+  var filters = readFilters();
+  sessionStorage.setItem('searchDates', JSON.stringify({
+    from: document.getElementById('from').value,
+    to: document.getElementById('to').value
+  }));
+
   try {
-    var res = await fetch(API + '/vehicles');
-    var vehicles = await res.json();
+    var vehicles = await apiGetVehicles(filters);
+    var datesPicked = !!filters.from;
 
-    var html = '';
-    for (var i = 0; i < vehicles.length; i++) {
-      var v = vehicles[i];
-      html += `
-        <article class="car-card">
-          <div class="car-img">
-            <div class="car-img-inner">
-              <img src="${v.photo_url}" alt="${v.brand} ${v.model}">
-            </div>
-          </div>
+    // free cars first
+    vehicles.sort(function (a, b) {
+      var fa = a.status == 'Available' && (!datesPicked || a.free_on_dates) ? 0 : 1;
+      var fb = b.status == 'Available' && (!datesPicked || b.free_on_dates) ? 0 : 1;
+      return fa - fb || a.daily_rate - b.daily_rate;
+    });
 
-          <div class="car-info">
-            <h2>${v.type}</h2>
-            <p class="model">${v.brand} ${v.model}</p>
-            <div class="specs">
-              <span>⚙️ ${v.transmission}</span>
-              <span class="divider">|</span>
-              <span>👤 ${v.seats} People</span>
-            </div>
-          </div>
-
-          <div class="car-price">
-            <strong>₱${Number(v.daily_rate).toLocaleString()}</strong>
-            <span>a day</span>
-          </div>
-
-          <a href="booking.html?car_id=${v.vehicle_id}" class="rent-btn">Rent</a>
-        </article>`;
+    if (vehicles.length == 0) {
+      carList.innerHTML = '<div class="empty"><img src="images/cars/car-hatchback.png" alt="">No vehicles found. Try other filters.</div>';
+      resultCount.textContent = '';
+      return;
     }
-    carList.innerHTML = html;
 
-    // Grab the cards AFTER they exist so search can use them
-    cards = document.querySelectorAll('.car-card');
+    var freeCount = vehicles.filter(function (v) {
+      return v.status == 'Available' && (!datesPicked || v.free_on_dates);
+    }).length;
+    resultCount.textContent = vehicles.length + ' vehicle(s) · ' + freeCount + ' available' + (datesPicked ? ' on your dates' : '');
+    carList.innerHTML = vehicles.map(function (v) { return carCard(v, datesPicked); }).join('');
   } catch (error) {
-    carList.innerHTML = '<p class="no-results" style="display:block">Could not load vehicles. Is the backend running?</p>';
+    carList.innerHTML = '<p class="empty">Could not load vehicles. ' + esc(error.message) + '</p>';
   }
 }
 
-loadVehicles();
-
-// 4. Search
-var searchForm = document.querySelector('.searchbar');
-var searchInput = document.querySelector('input[name="search"]');
-
-var noResults = document.createElement('p');
-noResults.className = 'no-results';
-noResults.textContent = 'No vehicles found.';
-document.querySelector('.content').appendChild(noResults);
-
-function searchCars() {
-  var keyword = searchInput.value.trim().toLowerCase();
-  var count = 0;
-
-  for (var i = 0; i < cards.length; i++) {
-    var text = cards[i].textContent.toLowerCase();
-
-    if (text.indexOf(keyword) != -1) {
-      cards[i].style.display = '';
-      count++;
-    } else {
-      cards[i].style.display = 'none';
-    }
-  }
-
-  if (count == 0 && cards.length > 0) {
-    noResults.style.display = 'block';
-  } else {
-    noResults.style.display = 'none';
-  }
-}
-
-searchForm.addEventListener('submit', function (e) {
+filterForm.addEventListener('change', loadVehicles);
+document.getElementById('searchForm').addEventListener('submit', function (e) {
   e.preventDefault();
-  searchCars();
+  loadVehicles();
 });
 
-searchInput.addEventListener('keyup', searchCars);
+var typing;
+searchInput.addEventListener('input', function () {
+  clearTimeout(typing);
+  typing = setTimeout(loadVehicles, 250);
+});
+
+document.getElementById('clearFilters').addEventListener('click', function () {
+  filterForm.reset();
+  searchInput.value = '';
+  loadVehicles();
+});
+
+loadVehicles();

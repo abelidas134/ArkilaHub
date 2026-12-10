@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maintenance Entry | ArkilaHub</title>
+  <link rel="icon" href="images/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+  <div class="shell">
+    <aside id="sidebar"></aside>
+    <div class="shell-main">
+      <main class="content">
+
+        <h1 class="page-title">MAINTENANCE ENTRY</h1>
+        <p class="page-sub">Record service work. Cars marked "Under Maintenance" cannot be booked.</p>
+
+        <div class="grid-2" style="grid-template-columns:380px 1fr;align-items:start">
+          <form class="panel" id="maintForm">
+            <h2 class="panel-title">New entry</h2>
+            <div class="field" style="margin-bottom:12px">
+              <label for="vehicle">Vehicle</label>
+              <select id="vehicle" required></select>
+            </div>
+            <div class="field" style="margin-bottom:12px">
+              <label for="date">Service date</label>
+              <input type="date" id="date" required>
+            </div>
+            <div class="field" style="margin-bottom:12px">
+              <label for="desc">Description</label>
+              <textarea id="desc" required placeholder="e.g. Change oil and oil filter"></textarea>
+            </div>
+            <div class="field" style="margin-bottom:12px">
+              <label for="cost">Cost (₱)</label>
+              <input type="number" id="cost" min="0" step="0.01" required>
+            </div>
+            <label class="check"><input type="checkbox" id="markUnder" checked> Mark the vehicle as Under Maintenance until this work is done</label>
+            <p class="form-error" id="err"></p>
+            <div class="form-actions"><button class="btn btn-primary btn-block">Save entry</button></div>
+          </form>
+
+          <section class="panel">
+            <div class="panel-head">
+              <h2 class="panel-title">Maintenance records</h2>
+              <select id="show" aria-label="Show" style="width:auto;height:36px">
+                <option value="open">In progress</option>
+                <option value="all">All records</option>
+              </select>
+            </div>
+            <div class="table-wrap">
+              <table class="data">
+                <thead><tr><th>Date</th><th>Vehicle</th><th>Description</th><th class="num">Cost</th><th>Status</th><th></th></tr></thead>
+                <tbody id="rows"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/admin-common.js"></script>
+  <script src="js/maintenance.js"></script>
+</body>
+</html>

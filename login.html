@@ -3,47 +3,58 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Log In</title>
-
-  <!-- fonts from google fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
-
-  <link rel="stylesheet" href="css/login.css">
+  <title>Log In | ArkilaHub</title>
+  <link rel="icon" href="images/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/auth.css">
 </head>
 <body>
 
-  <!-- the taxi and road picture is the background of this div (see style.css) -->
-  <div class="page">
+  <!-- the taxi and road picture is the background of this div (see auth.css) -->
+  <main class="auth-page scene-login">
 
-    <div class="login-card">
+    <div class="auth-card">
+      <a href="index.html"><img src="images/logo.svg" alt="ArkilaHub" class="auth-logo"></a>
       <h1>BUCKLE UP!</h1>
       <p class="subtitle">log in to continue</p>
 
-      <form id="loginForm">
-        <label for="username">Username</label>
-        <input type="text" id="username" name="username">
+      <p id="notice" class="auth-notice hidden"></p>
+
+      <!-- one login page for every role (FR-ACC-02) -->
+      <form id="loginForm" novalidate>
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" autocomplete="email">
 
         <label for="password">Password</label>
-        <input type="password" id="password" name="password">
+        <div class="pw-wrap">
+          <input type="password" id="password" name="password" autocomplete="current-password">
+          <button type="button" class="pw-toggle" aria-label="Show password" data-for="password"></button>
+        </div>
 
-        <a href="#" class="forgot">Forgot Password?</a>
+        <a href="forgot-password.html" class="forgot">Forgot Password?</a>
 
-        <!-- error message shows here when something is wrong -->
-        <p id="errorMsg"></p>
+        <p id="errorMsg" class="form-error" role="alert"></p>
 
-        <button type="submit">LOG IN</button>
+        <button type="submit" class="btn-submit">LOG IN</button>
       </form>
 
-      <div class="signup-row">
+      <div class="switch-row">
         <span class="line"></span>
         <p>Don't have an account? <a href="register.html">Sign up</a></p>
         <span class="line"></span>
       </div>
+
+      <!-- filled by login.js only while USE_MOCK = true -->
+      <div id="demoAccounts"></div>
     </div>
 
-  </div>
+  </main>
 
   <script src="js/store.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth-common.js"></script>
   <script src="js/login.js"></script>
 </body>
 </html>

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Car Details | ArkilaHub</title>
+  <link rel="icon" href="images/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+  <header id="topbar"></header>
+
+  <main class="content">
+    <div class="tab-title">
+      <span id="backBtn"></span>
+      <h1>CAR DETAILS</h1>
+    </div>
+
+    <div id="details" class="panel details-card">
+      <p class="empty">Loading…</p>
+    </div>
+
+    <div class="grid-2" style="margin-top:22px">
+      <section class="panel">
+        <h2 class="panel-title">Booked dates</h2>
+        <ul class="schedule" id="schedule"><li class="muted">Loading…</li></ul>
+      </section>
+      <section class="panel">
+        <h2 class="panel-title">Rental terms</h2>
+        <ul class="schedule">
+          <li><span>Service type</span><strong>Self-drive only</strong></li>
+          <li><span>Payment</span><strong>Within 24 hours of approval</strong></li>
+          <li><span>Security deposit</span><strong>Refundable on return</strong></li>
+          <li><span>Late return</span><strong id="lateTerm">—</strong></li>
+          <li><span>Fuel</span><strong>Return with the same level</strong></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/store.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/vehicle-details.js"></script>
+</body>
+</html>

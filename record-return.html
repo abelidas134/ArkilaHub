@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Record Return | ArkilaHub</title>
+  <link rel="icon" href="images/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+  <div class="shell">
+    <aside id="sidebar"></aside>
+    <div class="shell-main">
+      <main class="content">
+
+        <h1 class="page-title">RECORD RETURN</h1>
+        <p class="page-sub">Late, fuel and damage charges are computed and taken from the security deposit.</p>
+
+        <div class="work">
+          <section class="panel">
+            <h2 class="panel-title">Cars out on rent</h2>
+            <input type="search" id="q" placeholder="Search booking or name" style="margin-bottom:12px" aria-label="Search">
+            <ul class="pick-list" id="list"></ul>
+          </section>
+
+          <section class="panel" id="formArea">
+            <div class="empty"><img src="images/cars/car-hatchback.png" alt="">Choose a rental on the left.</div>
+          </section>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/admin-common.js"></script>
+  <script src="js/record-return.js"></script>
+</body>
+</html>

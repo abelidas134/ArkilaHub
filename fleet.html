@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fleet List | ArkilaHub</title>
+  <link rel="icon" href="images/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+  <div class="shell">
+    <aside id="sidebar"></aside>
+    <div class="shell-main">
+      <main class="content">
+
+        <h1 class="page-title">FLEET LIST</h1>
+        <p class="page-sub">Monitor every vehicle and what it is doing right now.</p>
+
+        <div class="chips" id="chips"></div>
+
+        <section class="panel">
+          <div class="toolbar">
+            <div class="grow search-input"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#451010"/><circle cx="11" cy="11" r="4.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M14.5 14.5L18 18" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="q" placeholder="Search plate, brand or model" aria-label="Search fleet"></div>
+            <select id="type" aria-label="Type"><option value="">All types</option><option>Compact Hatchback</option><option>Sedan</option><option>MPV</option><option>SUV</option><option>Van</option></select>
+          </div>
+          <div class="table-wrap">
+            <table class="data">
+              <thead><tr><th>Vehicle</th><th>Seats</th><th>Transmission</th><th>Status</th><th>Now</th><th>Next booking</th><th class="num">Rate / day</th></tr></thead>
+              <tbody id="rows"><tr><td colspan="7" class="empty">Loading…</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/admin-common.js"></script>
+  <script src="js/fleet.js"></script>
+</body>
+</html>

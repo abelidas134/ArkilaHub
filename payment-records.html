@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment Records | ArkilaHub</title>
+  <link rel="icon" href="images/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+  <div class="shell">
+    <aside id="sidebar"></aside>
+    <div class="shell-main">
+      <main class="content">
+
+        <div class="page-head">
+          <div>
+            <h1 class="page-title">PAYMENT RECORDS</h1>
+            <p class="page-sub">Online (PayMongo) and cash payments, refunds and receipts.</p>
+          </div>
+          <button class="btn btn-primary" id="newCash">+ Record cash payment</button>
+        </div>
+
+        <div class="stats" id="stats"></div>
+
+        <section class="panel">
+          <div class="toolbar">
+            <div class="grow search-input"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#451010"/><circle cx="11" cy="11" r="4.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M14.5 14.5L18 18" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg><input type="search" id="q" placeholder="Search receipt, booking or customer" aria-label="Search payments"></div>
+            <select id="method" aria-label="Method"><option value="">All methods</option><option>GCash</option><option>Maya</option><option>Card</option><option>Cash</option></select>
+            <select id="type" aria-label="Type"><option value="">All types</option><option>Rental Fee</option><option>Security Deposit</option><option>Extension Fee</option><option>Balance Payment</option><option>Deposit Refund</option></select>
+            <select id="status" aria-label="Status"><option value="">Paid &amp; failed</option><option>Paid</option><option>Failed</option></select>
+          </div>
+          <div class="table-wrap">
+            <table class="data">
+              <thead><tr><th>Date</th><th>Receipt No.</th><th>Booking</th><th>Customer</th><th>Type</th><th>Method</th><th class="num">Amount</th><th>Status</th><th></th></tr></thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- choose which booking the cash is for -->
+        <div class="modal-backdrop" id="pickModal">
+          <div class="modal" role="dialog" aria-modal="true" aria-labelledby="pickTitle">
+            <div class="modal-head"><h2 id="pickTitle">Which booking?</h2><button type="button" class="modal-close" data-close aria-label="Close">×</button></div>
+            <div class="field"><label for="pickBooking">Bookings with an amount due</label><select id="pickBooking"></select></div>
+            <div class="form-actions"><button type="button" class="btn btn-outline" data-close>Cancel</button><button type="button" class="btn btn-primary" id="pickNext">Next</button></div>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/admin-common.js"></script>
+  <script src="js/payment-records.js"></script>
+</body>
+</html>
