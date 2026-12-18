@@ -8,8 +8,8 @@ const cors = require('cors');
 
 const app = express();
 app.use(cors({ exposedHeaders: ['X-New-Token'] }));
-// rawBody is kept so the PayMongo webhook signature can be checked; 6 MB allows a vehicle photo
-app.use(express.json({ limit: '6mb', verify: (req, res, buf) => { req.rawBody = buf.toString(); } }));
+// rawBody is kept so the PayMongo webhook signature can be checked; 20 MB allows several vehicle photos
+app.use(express.json({ limit: '20mb', verify: (req, res, buf) => { req.rawBody = buf.toString(); } }));
 app.use('/uploads', express.static(path.join(__dirname, 'uploads'), { maxAge: '7d' }));
 
 app.get('/api/v1/health', (req, res) => res.json({ ok: true }));

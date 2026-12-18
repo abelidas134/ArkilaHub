@@ -58,7 +58,8 @@ CREATE TABLE Vehicles (
   seats            INT           NOT NULL,
   transmission     VARCHAR(20)   NOT NULL,
   fuel_type        VARCHAR(20)   NOT NULL,
-  photo_url        VARCHAR(255)  NULL,
+  photo_url        VARCHAR(255)  NULL,                          -- cover photo
+  photos           TEXT          NULL,                          -- added: all photos as a JSON list, cover first (FR-FLT-01)
   security_deposit DECIMAL(10,2) NOT NULL,
   late_fee         DECIMAL(10,2) NOT NULL,                      -- per hour
   km_limit         INT           NOT NULL DEFAULT 200,          -- added

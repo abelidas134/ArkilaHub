@@ -1329,3 +1329,17 @@ table.data tfoot td {
   .form-grid.three { grid-template-columns: 1fr 1fr; }
   .row-2.name-phone { grid-template-columns: 1fr; }
 }
+
+/* buttons wrap instead of spilling over the next column */
+.form-actions { flex-wrap: wrap; }
+#settleForm .form-actions .btn { flex: 1 1 auto; }
+
+/* long forms in a pop-up: keep Cancel / Save visible at the bottom */
+.modal .form-actions {
+  position: sticky;
+  bottom: -26px;
+  background: var(--white, #fff);
+  padding: 14px 0 26px;
+  margin-bottom: -26px;
+  z-index: 2;
+}

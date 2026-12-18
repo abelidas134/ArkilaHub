@@ -1,12 +1,15 @@
 // Philippine address lists from the PSGC API (FR-ACC-01)
 // The back end calls PSGC (the front end never does), keeps a copy in
-// data/psgc-cache.json, and uses that copy, or a small built-in list,
+// the computer's temp folder, and uses that copy, or a small built-in list,
 // when PSGC cannot be reached (NFR-08).
+// The copy is kept OUTSIDE the project on purpose: VS Code Live Server reloads
+// the page whenever a project file changes, which wiped the sign-up form.
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 
 const BASE = process.env.PSGC_API_URL || 'https://psgc.gitlab.io/api';
-const CACHE_FILE = path.join(__dirname, '..', 'data', 'psgc-cache.json');
+const CACHE_FILE = path.join(os.tmpdir(), 'arkilahub-psgc-cache.json');
 const TIMEOUT_MS = 8000;
 
 let cache = {};

@@ -399,3 +399,67 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* photos in the vehicle form */
+.photo-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.photo-tile {
+  position: relative;
+  width: 124px;
+  height: 82px;
+  border: 2px solid var(--line);
+  border-radius: 10px;
+  background-color: var(--cream);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.photo-tile.cover {
+  border-color: var(--maroon);
+  cursor: default;
+}
+
+.photo-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.photo-tile .cover-tag {
+  position: absolute;
+  left: 5px;
+  bottom: 5px;
+  padding: 1px 7px;
+  border-radius: 6px;
+  background-color: var(--maroon);
+  color: var(--yellow);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.photo-tile button {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 22px;
+  height: 22px;
+  border: none;
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.field label.photo-add {
+  display: inline-flex;
+  width: auto;
+  margin-bottom: 0;
+  cursor: pointer;
+}

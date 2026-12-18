@@ -676,10 +676,9 @@ function apiSaveVehicle(data) {
   });
   if (samePlate.length) return fail('Another vehicle already uses plate number ' + data.plate_no + '.');
 
-  // demo mode keeps an uploaded picture as a data URL
-  if (data.photo) {
-    data.photo_url = data.photo;
-    delete data.photo;
+  // demo mode keeps uploaded pictures as data URLs
+  if (Array.isArray(data.photos) && data.photos.length) {
+    data.photo_url = data.photos[0];
   }
 
   var v;
@@ -942,7 +941,7 @@ function apiRecordCashPayment(id, type, amount, staffName) {
   return later(p);
 }
 
-function depositPaid(db, b) {
+function mockDepositPaid(db, b) {
   var sum = 0;
   db.payments.forEach(function (p) {
     if (p.booking_id == b.booking_id && p.status == 'Paid' && p.type == 'Security Deposit') sum += p.amount;
@@ -956,7 +955,7 @@ function apiRecordPickup(id, rec) {
   var db = loadDb();
   var b = findBy(db.bookings, 'booking_id', id);
   if (b.status != 'Approved') return fail('Pick-up can only be recorded for an approved booking.');
-  if (!depositPaid(db, b)) return fail('The security deposit is not paid yet. Record the payment first.');
+  if (!mockDepositPaid(db, b)) return fail('The security deposit is not paid yet. Record the payment first.');
   b.pickup_record = rec;
   b.status = 'Ongoing';
   b.rental_status = 'Ongoing';

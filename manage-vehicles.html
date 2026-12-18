@@ -44,15 +44,14 @@
           <form class="modal wide" id="vehForm" role="dialog" aria-modal="true" aria-labelledby="vehTitle" novalidate>
             <div class="modal-head"><h2 id="vehTitle">Add vehicle</h2><button type="button" class="modal-close" data-close aria-label="Close">×</button></div>
 
-            <div class="field" style="margin-bottom:14px">
-              <span class="label">Photo</span>
-              <div class="photo-drop">
-                <img id="photoPreview" src="images/cars/car-sedan.svg" alt="Vehicle photo preview">
-                <div>
-                  <input type="file" id="photoFile" accept="image/png,image/jpeg,image/webp" aria-label="Upload photo">
-                  <p class="hint">PNG or JPG. Leave empty to use the drawing for the vehicle type.</p>
-                </div>
-              </div>
+            <div class="field" style="margin-bottom:16px">
+              <span class="label">Photos</span>
+              <div class="photo-grid" id="photoGrid"></div>
+              <label class="btn btn-outline btn-sm photo-add">
+                + Add photos
+                <input type="file" id="photoFile" accept="image/png,image/jpeg,image/webp" multiple hidden>
+              </label>
+              <p class="hint">Up to 6 photos. The first one is the cover; click a photo to make it the cover. With no photos, the drawing for the vehicle type is used.</p>
             </div>
 
             <div class="form-grid three">

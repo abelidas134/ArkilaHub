@@ -65,6 +65,13 @@ function publicUser(u) {
   };
 }
 
+// All photos of a vehicle, cover first (FR-FLT-01)
+function photoList(v) {
+  const list = parseJson(v.photos, []);
+  if (Array.isArray(list) && list.length) return list;
+  return v.photo_url ? [v.photo_url] : [];
+}
+
 function mapVehicle(v) {
   return {
     vehicle_id: v.vehicle_id,
@@ -82,6 +89,7 @@ function mapVehicle(v) {
     km_limit: v.km_limit,
     status: v.status,
     photo_url: v.photo_url,
+    photos: photoList(v),
     rating: v.rating != null ? Number(v.rating) : null,
     reviews: v.reviews,
     is_removed: !!v.is_removed

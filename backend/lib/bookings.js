@@ -135,8 +135,6 @@ async function mapBooking(row) {
   };
 }
 
-// Why this vehicle can't be booked from `from` to `to` (or null if it can). FR-BKG-03
-// Checks: vehicle state, open maintenance, and overlapping Approved/Ongoing bookings.
 async function conflict(conn, vehicleId, from, to, ignoreBookingId) {
   const [[v]] = await conn.query('SELECT * FROM Vehicles WHERE vehicle_id=?', [vehicleId]);
   if (!v || v.is_removed) return 'Vehicle not found.';

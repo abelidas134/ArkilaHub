@@ -941,3 +941,36 @@
     font-size: 13px;
   }
 }
+
+/* photo gallery on Car Details */
+.gallery {
+  min-width: 0;
+}
+
+.thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.thumbs button {
+  width: 72px;
+  height: 50px;
+  padding: 3px;
+  border: 2px solid var(--line);
+  border-radius: 8px;
+  background-color: var(--white);
+  cursor: pointer;
+}
+
+.thumbs button img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.thumbs button.active,
+.thumbs button:hover {
+  border-color: var(--maroon);
+}

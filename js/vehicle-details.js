@@ -21,6 +21,26 @@ function ratingWord(r) {
   return 'New';
 }
 
+// Big photo + small ones to click through (FR-BKG-01: view each vehicle's photos)
+function galleryHtml(v) {
+  var list = (v.photos && v.photos.length) ? v.photos : [v.photo_url];
+  var html = '<div class="gallery"><div class="details-photo"><img id="mainPhoto" src="' + esc(list[0]) + '" alt="' + esc(v.brand + ' ' + v.model) + '"></div>';
+  if (list.length > 1) {
+    html += '<div class="thumbs" role="list">' + list.map(function (src, i) {
+      return '<button type="button" class="' + (i == 0 ? 'active' : '') + '" data-src="' + esc(src) + '" aria-label="Photo ' + (i + 1) + ' of ' + list.length + '">' +
+        '<img src="' + esc(src) + '" alt=""></button>';
+    }).join('') + '</div>';
+  }
+  return html + '</div>';
+}
+
+document.addEventListener('click', function (e) {
+  var t = e.target.closest('.thumbs [data-src]');
+  if (!t) return;
+  document.getElementById('mainPhoto').src = t.dataset.src;
+  document.querySelectorAll('.thumbs button').forEach(function (b) { b.classList.toggle('active', b == t); });
+});
+
 async function load() {
   try {
     var v = await apiGetVehicle(vehicleId);
@@ -34,7 +54,7 @@ async function load() {
       : '<div class="rating"><small>No reviews yet</small></div>';
 
     box.innerHTML =
-      '<div class="details-photo"><img src="' + esc(v.photo_url) + '" alt="' + esc(v.brand + ' ' + v.model) + '"></div>' +
+      galleryHtml(v) +
       '<div class="details-body">' +
         '<div class="details-status">' + esc(v.status) + '<span class="dot" style="background:' + (DOT_COLORS[v.status] || '#999') + '"></span></div>' +
         '<h2>' + esc(v.type) + '</h2>' +

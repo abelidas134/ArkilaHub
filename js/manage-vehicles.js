@@ -5,7 +5,8 @@ setupSidebar('vehicles');
 
 var vehicles = [];
 var editing = null;     // vehicle being edited, or null when adding
-var newPhoto = null;    // picture chosen in the form (data URL)
+var photos = [];        // photos in the form, cover first (addresses or new data URLs)
+var MAX_PHOTOS = 6;
 var removing = null;
 
 var TYPE_PICTURES = {
@@ -53,11 +54,44 @@ async function load() {
 
 // ---------- add / edit ----------
 var form = document.getElementById('vehForm');
-var preview = document.getElementById('photoPreview');
+
+function isDrawing(src) {
+  return String(src || '').indexOf('images/cars/') == 0;
+}
+
+// Photo tiles: click one to make it the cover, × to remove it
+function renderPhotos() {
+  var grid = document.getElementById('photoGrid');
+  if (!photos.length) {
+    grid.innerHTML = '<div class="photo-tile cover"><img src="' + TYPE_PICTURES[form.elements.type.value] + '" alt="Drawing for this vehicle type"><span class="cover-tag">Drawing</span></div>';
+    return;
+  }
+  grid.innerHTML = photos.map(function (src, i) {
+    return '<div class="photo-tile' + (i == 0 ? ' cover' : '') + '" data-cover="' + i + '" title="' + (i == 0 ? 'Cover photo' : 'Make this the cover') + '">' +
+      '<img src="' + esc(src) + '" alt="Photo ' + (i + 1) + '">' +
+      (i == 0 ? '<span class="cover-tag">Cover</span>' : '') +
+      '<button type="button" data-remove="' + i + '" aria-label="Remove photo ' + (i + 1) + '">×</button></div>';
+  }).join('');
+  document.querySelector('.photo-add').classList.toggle('hidden', photos.length >= MAX_PHOTOS);
+}
+
+document.getElementById('photoGrid').addEventListener('click', function (e) {
+  var rm = e.target.closest('[data-remove]');
+  if (rm) {
+    photos.splice(Number(rm.dataset.remove), 1);
+    renderPhotos();
+    return;
+  }
+  var tile = e.target.closest('[data-cover]');
+  if (tile && tile.dataset.cover != '0') {
+    var moved = photos.splice(Number(tile.dataset.cover), 1)[0];
+    photos.unshift(moved);
+    renderPhotos();
+  }
+});
 
 function openForm(v) {
   editing = v || null;
-  newPhoto = null;
   form.reset();
   document.getElementById('vehError').textContent = '';
   document.getElementById('vehTitle').textContent = v ? 'Edit ' + v.brand + ' ' + v.model : 'Add vehicle';
@@ -74,39 +108,44 @@ function openForm(v) {
     });
     form.elements.type.value = v.type;
     statusSel.value = v.status;
-    preview.src = v.photo_url;
+    photos = (v.photos && v.photos.length ? v.photos : [v.photo_url]).filter(function (src) { return src && !isDrawing(src); });
   } else {
     form.elements.year.value = new Date().getFullYear();
     form.elements.seats.value = 5;
     form.elements.km_limit.value = 200;
     statusSel.value = 'Available';
-    preview.src = TYPE_PICTURES[form.elements.type.value];
+    photos = [];
   }
+  renderPhotos();
   openModal('vehModal');
   form.elements.plate_no.focus();
 }
 
 document.getElementById('addVehicle').addEventListener('click', function () { openForm(null); });
 
-document.getElementById('vtype').addEventListener('change', function () {
-  var usingDrawing = !newPhoto && (!editing || preview.src.indexOf('images/cars/') != -1);
-  if (usingDrawing) preview.src = TYPE_PICTURES[this.value];
-});
+document.getElementById('vtype').addEventListener('change', renderPhotos);
 
 document.getElementById('photoFile').addEventListener('change', async function () {
-  var file = this.files[0];
-  if (!file) return;
-  if (file.size > 8 * 1024 * 1024) {
-    document.getElementById('vehError').textContent = 'The picture is too big (8 MB max).';
-    this.value = '';
-    return;
+  var err = document.getElementById('vehError');
+  err.textContent = '';
+  var files = Array.prototype.slice.call(this.files);
+  this.value = '';
+  if (photos.length + files.length > MAX_PHOTOS) {
+    err.textContent = 'Up to ' + MAX_PHOTOS + ' photos per vehicle. Only the first ' + (MAX_PHOTOS - photos.length) + ' were added.';
+    files = files.slice(0, MAX_PHOTOS - photos.length);
   }
-  try {
-    newPhoto = await resizePhoto(file, 900);
-    preview.src = newPhoto;
-  } catch (error) {
-    document.getElementById('vehError').textContent = error.message;
+  for (var i = 0; i < files.length; i++) {
+    if (files[i].size > 8 * 1024 * 1024) {
+      err.textContent = files[i].name + ' is too big (8 MB max).';
+      continue;
+    }
+    try {
+      photos.push(await resizePhoto(files[i], 900));
+    } catch (error) {
+      err.textContent = error.message;
+    }
   }
+  renderPhotos();
 });
 
 form.addEventListener('submit', async function (e) {
@@ -134,11 +173,9 @@ form.addEventListener('submit', async function (e) {
   }
   d.plate_no = d.plate_no.toUpperCase();
 
-  if (newPhoto) {
-    d.photo = newPhoto;
-  } else if (!editing || (editing.photo_url || '').indexOf('images/cars/') != -1) {
-    d.photo_url = TYPE_PICTURES[d.type];
-  }
+  // all photos in order (cover first); with none, the drawing for the type is used
+  d.photos = photos.slice();
+  if (!photos.length) d.photo_url = TYPE_PICTURES[d.type];
   if (editing) d.vehicle_id = editing.vehicle_id;
 
   var btn = document.getElementById('vehSave');

@@ -12,6 +12,7 @@ const router = express.Router();
 const TYPES = ['Compact Hatchback', 'Sedan', 'MPV', 'SUV', 'Van'];
 const SET_BY_ADMIN = ['Available', 'Under Maintenance', 'Unavailable'];   // Reserved / Rented are set by the system
 const UPLOAD_DIR = path.join(__dirname, '..', 'uploads', 'vehicles');
+const MAX_PHOTOS = 6;
 
 // GET /vehicles?search=&type=&seats=&transmission=&maxPrice=&status=&from=&to=   (public)
 router.get('/', U.wrap(async (req, res) => {
@@ -104,13 +105,41 @@ function savePhoto(dataUrl) {
   return (process.env.API_URL || 'http://localhost:' + (process.env.PORT || 3000)) + '/uploads/vehicles/' + name;
 }
 
+// The form sends `photos`: the full list in order (cover first).
+// Each item is a new picture (data URL) or an address we already have.
+function savePhotoList(list) {
+  if (!Array.isArray(list)) return null;
+  if (list.length > MAX_PHOTOS) throw Object.assign(new Error('Up to ' + MAX_PHOTOS + ' photos per vehicle.'), { status: 400 });
+  const ownUploads = (process.env.API_URL || 'http://localhost:' + (process.env.PORT || 3000)) + '/uploads/vehicles/';
+  const out = [];
+  for (const item of list) {
+    const s = String(item || '');
+    if (s.startsWith('data:image/')) out.push(savePhoto(s));
+    else if (/^images\/cars\/[\w.-]+$/.test(s) || (s.startsWith(ownUploads) && /^[\w.-]+$/.test(s.slice(ownUploads.length)))) out.push(s);
+    else throw Object.assign(new Error('One of the photos is not valid.'), { status: 400 });
+  }
+  return out;
+}
+
+// apply the photo fields of the request to the vehicle columns
+function applyPhotos(body, v) {
+  if (Array.isArray(body.photos)) {
+    const list = savePhotoList(body.photos);
+    v.photos = list.length ? JSON.stringify(list) : null;
+    if (list.length) v.photo_url = list[0];
+  } else if (body.photo) {
+    v.photo_url = savePhoto(body.photo);
+    v.photos = JSON.stringify([v.photo_url]);
+  }
+}
+
 // POST /vehicles  (admin)
 router.post('/', authRequired, roleRequired('admin'), U.wrap(async (req, res) => {
   const { v, error } = readVehicle(req.body || {});
   if (error) return res.status(400).json({ message: error });
   const [same] = await db.query('SELECT vehicle_id FROM Vehicles WHERE plate_no=?', [v.plate_no]);
   if (same.length) return res.status(400).json({ message: 'Another vehicle already uses plate number ' + v.plate_no + '.' });
-  if (req.body.photo) v.photo_url = savePhoto(req.body.photo);
+  applyPhotos(req.body, v);
   v.status = v.status || 'Available';
 
   const cols = Object.keys(v);
@@ -126,13 +155,14 @@ router.patch('/:id', authRequired, roleRequired('admin'), U.wrap(async (req, res
   if (!existing) return res.status(404).json({ message: 'Vehicle not found.' });
   const d = Object.assign({}, req.body);
   delete d.vehicle_id;
+  delete d.photos;
   const { v, error } = readVehicle(d, U.mapVehicle(existing));
   if (error) return res.status(400).json({ message: error });
   if (v.plate_no) {
     const [same] = await db.query('SELECT vehicle_id FROM Vehicles WHERE plate_no=? AND vehicle_id<>?', [v.plate_no, id]);
     if (same.length) return res.status(400).json({ message: 'Another vehicle already uses plate number ' + v.plate_no + '.' });
   }
-  if (req.body.photo) v.photo_url = savePhoto(req.body.photo);
+  applyPhotos(req.body, v);
   // a car that is out on rent can't be switched to another status by hand
   if (v.status && v.status !== existing.status && existing.status === 'Rented') {
     return res.status(400).json({ message: 'This vehicle is out on rent. Record its return first.' });
