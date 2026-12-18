@@ -70,6 +70,12 @@ async function submitPayment(e) {
     //   var res = await apiPayOnline(...); window.location.href = res.checkout_url;
     await new Promise(function (r) { setTimeout(r, 900); });
     var res = await apiPayOnline(booking.booking_id, method, simFail && simFail.checked);
+    if (res.checkout_url) {
+      // real back-end: remember the session, then go to the PayMongo page
+      sessionStorage.setItem('pmSession', res.session_id);
+      window.location.href = res.checkout_url;
+      return;
+    }
     showSuccess(res);
   } catch (error) {
     render(error.message);
@@ -95,6 +101,14 @@ function showSuccess(res) {
 
 async function load() {
   try {
+    // PayMongo sent the customer back (?paid=1): ask the back-end to confirm the payment
+    if (getParam('paid') && !USE_MOCK) {
+      var back = await apiVerifyPayment(bookingId, sessionStorage.getItem('pmSession'));
+      sessionStorage.removeItem('pmSession');
+      booking = back.booking;
+      showSuccess(back);
+      return;
+    }
     booking = await apiGetBooking(bookingId);
     if (booking.user_id != user.user_id) throw new Error('Booking not found.');
     if (booking.amount_due <= 0) {

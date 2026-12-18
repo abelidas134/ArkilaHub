@@ -23,12 +23,34 @@ async function request(method, path, body) {
   if (user && user.token) {
     headers['Authorization'] = 'Bearer ' + user.token;
   }
-  var res = await fetch(API + path, {
-    method: method,
-    headers: headers,
-    body: body ? JSON.stringify(body) : undefined
-  });
+  var res;
+  try {
+    res = await fetch(API + path, {
+      method: method,
+      headers: headers,
+      body: body ? JSON.stringify(body) : undefined
+    });
+  } catch (e) {
+    throw new Error('Cannot reach the ArkilaHub server. Check that the back-end is running.');
+  }
+
+  // the server sends a fresh token on every request, so the 30 minute timer restarts (NFR-05)
+  // (only if still logged in: a reply that arrives after logging out must not log back in)
+  var fresh = res.headers.get('X-New-Token');
+  var current = localStorage.getItem('session') ? JSON.parse(localStorage.getItem('session')) : null;
+  if (fresh && current && user && current.user_id == user.user_id) {
+    current.token = fresh;
+    saveSession(current);
+  }
+
   var data = await res.json().catch(function () { return {}; });
+
+  // token expired or missing: back to the log in page
+  if (res.status == 401 && user && path.indexOf('/auth/') != 0) {
+    localStorage.removeItem('session');
+    sessionStorage.setItem('loginNotice', 'Your session ended. Please log in again.');
+    window.location.href = 'login.html';
+  }
   if (!res.ok) {
     throw new Error(data.message || 'Something went wrong. Please try again.');
   }
@@ -368,7 +390,8 @@ function vehicleConflict(db, vehicleId, from, to, ignoreBookingId) {
 }
 
 // Late, fuel and damage charges on return (FR-PAY-07)
-// Shared by the demo database and the Record Return screen preview
+// Shared by the demo database and the Record Return screen preview.
+// Any rental fee not paid yet is also taken from the deposit.
 function computeReturnCharges(booking, vehicle, rec) {
   var lateMs = new Date(rec.at) - new Date(booking.return_date);
   var lateHours = lateMs > 15 * 60 * 1000 ? Math.ceil(lateMs / HOUR) : 0;   // 15 minute grace period
@@ -379,7 +402,11 @@ function computeReturnCharges(booking, vehicle, rec) {
   var fuel = missingFuel * FUEL_CHARGE_PER_EIGHTH;
   var damage = Number(rec.damage_cost || 0);
   var total = late + fuel + damage;
-  var left = booking.deposit - total;
+  var feePaid = (booking.payments || []).reduce(function (s, p) {
+    return s + (p.status == 'Paid' && (p.type == 'Rental Fee' || p.type == 'Extension Fee') ? p.amount : 0);
+  }, 0);
+  var unpaid = booking.payments ? Math.max(0, booking.total_fee - feePaid) : 0;
+  var left = booking.deposit - total - unpaid;
 
   return {
     late_hours: lateHours,
@@ -388,6 +415,7 @@ function computeReturnCharges(booking, vehicle, rec) {
     fuel_charge: fuel,
     damage_charge: damage,
     total_charges: total,
+    unpaid_fee: unpaid,
     refundable: left > 0 ? left : 0,
     balance_due: left < 0 ? -left : 0
   };
@@ -565,6 +593,13 @@ var PSGC_SAMPLE = {
 };
 
 function apiGetAddressOptions(level, region, province, city) {
+  if (!USE_MOCK) {
+    var q = new URLSearchParams();
+    if (region) q.set('region', region);
+    if (province) q.set('province', province);
+    if (city) q.set('city', city);
+    return request('GET', '/address/' + level + '?' + q.toString());
+  }
   var list;
   if (level == 'region') list = Object.keys(PSGC_SAMPLE);
   if (level == 'province') list = Object.keys(PSGC_SAMPLE[region] || {});
@@ -640,6 +675,12 @@ function apiSaveVehicle(data) {
     return v.plate_no.toUpperCase() == data.plate_no.toUpperCase() && v.vehicle_id != data.vehicle_id;
   });
   if (samePlate.length) return fail('Another vehicle already uses plate number ' + data.plate_no + '.');
+
+  // demo mode keeps an uploaded picture as a data URL
+  if (data.photo) {
+    data.photo_url = data.photo;
+    delete data.photo;
+  }
 
   var v;
   if (data.vehicle_id) {
@@ -932,7 +973,7 @@ function apiRecordReturn(id, rec) {
   if (b.status != 'Ongoing') return fail('Only ongoing rentals can be returned.');
   var v = findBy(db.vehicles, 'vehicle_id', b.vehicle_id);
   b.return_record = rec;
-  b.charges = computeReturnCharges(b, v, rec);
+  b.charges = computeReturnCharges(withDetails(db, b), v, rec);
   b.rental_status = 'Returned';
   b.invoice_no = nextNo(db, 'invoice', 'INV');
   v.status = rec.needs_maintenance ? 'Under Maintenance' : 'Available';
@@ -958,6 +999,7 @@ function apiSettleReturn(id, method, staffName) {
   }
   b.status = 'Completed';
   b.rental_status = 'Completed';
+  b.payment_status = 'Paid';
   saveDb(db);
   return later(withDetails(db, b));
 }
@@ -1118,4 +1160,55 @@ function apiGetVehicleSchedule(id) {
     return { from: b.pickup_date, to: b.return_date, status: b.status };
   }).sort(function (a, b) { return new Date(a.from) - new Date(b.from); });
   return later(list);
+}
+
+// POST /bookings/{id}/payments/verify  -> after PayMongo sends the customer back (real back-end only)
+function apiVerifyPayment(id, sessionId) {
+  if (USE_MOCK) return fail('Nothing to verify in demo mode.');
+  return request('POST', '/bookings/' + id + '/payments/verify', { session_id: sessionId });
+}
+
+// GET /reports/{sales|maintenance}?from=&to=&format=pdf  (FR-RPT-02, FR-RPT-03)
+// Opens the PDF made by the back-end. In demo mode the browser's print / save as PDF is used.
+async function apiExportReportPdf(kind, from, to) {
+  if (USE_MOCK) {
+    window.print();
+    return;
+  }
+  var user = getCurrentUser();
+  var res = await fetch(API + '/reports/' + kind + '?from=' + from + '&to=' + to + '&format=pdf', {
+    headers: { 'Authorization': 'Bearer ' + user.token }
+  });
+  if (!res.ok) {
+    var data = await res.json().catch(function () { return {}; });
+    throw new Error(data.message || 'Could not make the PDF.');
+  }
+  var blob = await res.blob();
+  var link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = 'ArkilaHub-' + kind + '-report-' + from + '-to-' + to + '.pdf';
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+}
+
+// Shrink a chosen photo before sending it (keeps uploads small)
+function resizePhoto(file, maxWidth) {
+  return new Promise(function (resolve, reject) {
+    var reader = new FileReader();
+    reader.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        var scale = Math.min(1, (maxWidth || 900) / img.width);
+        var canvas = document.createElement('canvas');
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL(file.type == 'image/png' ? 'image/png' : 'image/jpeg', 0.85));
+      };
+      img.onerror = function () { reject(new Error('That file is not a picture.')); };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
 }

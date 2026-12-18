@@ -1,45 +1,85 @@
-# ArkilaHub – Front-end
+# ArkilaHub
 
-Plain HTML, CSS and JavaScript (no build step). Design follows the taxi-road mock-up:
-maroon `#451010`, yellow `#FFC000`, cream `#F8F7DE`, Archivo Black + Poppins.
+ArkilaHub is a car rental website for our Software Engineering project. Customers can browse cars, book, and pay online. Staff handle pick-ups, returns and payments. Admins manage the cars, the accounts and the reports.
 
-## Run it
-Open the folder with VS Code **Live Server** (or `python -m http.server`) and go to `index.html`.
-Opening the files directly (file://) also works in most browsers.
+**Built with:** HTML, CSS, JavaScript · Node.js (Express) · MySQL (XAMPP) · JWT + bcrypt · PayMongo · PSGC API · Gmail (Nodemailer)
 
-## Demo mode
-`js/store.js` has `USE_MOCK = true`, so every screen runs on demo data kept in the browser.
-Demo accounts (password `password123`):
+---
+
+## How to run it
+
+**You need:** XAMPP, Node.js, and VS Code with the **Live Server** extension.
+
+1. Open XAMPP and click **Start** on **MySQL**.
+2. Go to http://localhost/phpmyadmin → **Import** → choose `database/arkilahub.sql` → **Import**.
+3. Open a terminal in the `backend` folder and run:
+   ```
+   copy .env.example .env
+   npm install
+   npm run seed
+   npm start
+   ```
+   Before `npm start`, open `.env` and change `JWT_SECRET` to any random text.
+4. In VS Code, right-click `index.html` → **Open with Live Server**.
+
+Keep the terminal open while using the site. The backend stops if you close it.
+
+### Next time you open the project
+1. Start MySQL in XAMPP
+2. In the `backend` folder, run `npm start`
+3. Open `index.html` with Live Server
+
+To reset the demo data, run `npm run seed` again.
+
+---
+
+## Demo accounts
+
+All passwords: `password123`
 
 | Role | Email |
 |---|---|
-| Customer | juan@example.com |
-| Staff | staff@arkilahub.ph |
 | Admin | admin@arkilahub.ph |
+| Staff | staff@arkilahub.ph |
+| Customer | juan@example.com |
 
-"Reset demo data" is under *Demo accounts* on the log-in page.
+---
 
-## Connecting the back-end later
-Set `USE_MOCK = false`. Every function in `js/api.js` already names the REST endpoint
-from SRS 7.3 (`/api/v1/...`) it should call, so the pages don't need to change.
-Note: the current `backend/server.js` still uses `/api` and username login; the SRS says
-`/api/v1` and email login.
+## What each user can do
 
-## Files
-- `css/base.css` – colors, buttons, forms, tables, status labels (shared)
-- `css/auth.css` – log in, register, password reset, landing
-- `css/app.css` – customer screens
-- `css/admin.css` – staff/admin screens
-- `js/store.js` – session, formatting, status colors, toast/modal helpers
-- `js/api.js` – data layer (demo data now, REST later)
-- `js/layout.js` – top bar (customers) and side menu (staff/admin), role checks
-- `images/` – logo, scenes from the design, car illustrations
+**Customer:** register, browse and book cars, pay online, cancel or extend a booking, view the rental agreement, receipts and rental history
 
-## Screens (part 1)
-Public: Landing, Log In, Register, Forgot Password, Reset Password
-Customer: Browse Vehicles, Car Details, Book a Car, My Bookings, Pay Online, Rental Agreement, My Payments (receipts/invoices), Rental History, My Profile
-Staff: Dashboard, All Bookings, Record Pickup, Record Return, Fleet List, Maintenance Entry, Payment Records, Incident Report
-Admin: Dashboard, All Bookings, Fleet List, Maintenance Entry, Payment Records, Incident Reports
+**Staff:** view all bookings, record cash payments, record pick-ups and returns, update maintenance, report incidents
 
-## Part 2 (marked "soon" in the admin menu)
-Manage Accounts, Manage Vehicles & Rates, Sales Report, Maintenance Cost Report.
+**Admin:** everything staff can do, plus manage vehicles and rates, manage accounts, and view and export the sales and maintenance reports to PDF
+
+---
+
+## Optional setup
+
+These work without setup, but to use the real services, add these to `backend/.env`:
+
+- **Password reset emails:** `GMAIL_USER` and `GMAIL_APP_PASSWORD` (a Gmail App Password). Without them, the reset link shows in the terminal instead.
+- **Online payment:** `PAYMONGO_SECRET_KEY` (a test key from the PayMongo dashboard). Without it, customers can still pay in cash through staff.
+
+---
+
+## Folders
+
+```
+ArkilaHub/
+├── *.html        the pages
+├── css/          the design
+├── js/           the page scripts
+├── images/       logo and car pictures
+├── backend/      the API (Node.js)
+├── database/     the SQL file
+└── docs/         Postman collection for testing the API
+```
+
+---
+
+## Notes
+
+- Never upload `.env` to GitHub. It has your passwords and keys (`.gitignore` already blocks it).
+- To try the UI without the backend, set `USE_MOCK = true` in `js/store.js`.

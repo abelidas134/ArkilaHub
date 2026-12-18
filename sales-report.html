@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sales Report | ArkilaHub</title>
+  <link rel="icon" href="images/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+  <div class="shell">
+    <aside id="sidebar"></aside>
+    <div class="shell-main">
+      <main class="content">
+
+        <div class="page-head">
+          <div>
+            <h1 class="page-title">SALES REPORT</h1>
+            <p class="page-sub">Payments received for the dates you pick, grouped by payment method.</p>
+          </div>
+          <button class="btn btn-primary no-print" id="exportBtn">Export PDF</button>
+        </div>
+
+        <section class="panel no-print" style="margin-bottom:22px">
+          <div class="toolbar" style="margin-bottom:0;align-items:flex-end">
+            <div class="field"><label for="from">From</label><input type="date" id="from"></div>
+            <div class="field"><label for="to">To</label><input type="date" id="to"></div>
+            <div class="chips" id="quick" style="margin:0">
+              <button class="chip" data-range="month">This month</button>
+              <button class="chip" data-range="30">Last 30 days</button>
+              <button class="chip" data-range="90">Last 90 days</button>
+              <button class="chip" data-range="year">This year</button>
+            </div>
+          </div>
+          <p class="form-error" id="rangeError" style="margin:0;min-height:0"></p>
+        </section>
+
+        <!-- shows only on the printed / PDF copy -->
+        <div class="report-head doc-head">
+          <div class="doc-brand"><img src="images/logo.svg" alt=""><div><strong>ARKILAHUB</strong><span>Vehicle Rental Management</span></div></div>
+          <div class="doc-title"><h1>SALES AND REVENUE REPORT</h1><div class="small" id="printRange"></div></div>
+        </div>
+
+        <div class="stats" id="stats"></div>
+
+        <section class="panel">
+          <h2 class="panel-title">By payment method</h2>
+          <ul class="hbars" id="bars"></ul>
+          <div class="table-wrap" style="margin-top:14px">
+            <table class="data">
+              <thead><tr><th>Method</th><th class="num">Transactions</th><th class="num">Net amount</th></tr></thead>
+              <tbody id="methodRows"></tbody>
+              <tfoot id="methodFoot"></tfoot>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2 class="panel-title">Transactions</h2>
+          <div class="table-wrap">
+            <table class="data">
+              <thead><tr><th>Date</th><th>Receipt No.</th><th>Booking</th><th>Type</th><th>Method</th><th class="num">Amount</th></tr></thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/admin-common.js"></script>
+  <script src="js/report-range.js"></script>
+  <script src="js/sales-report.js"></script>
+</body>
+</html>

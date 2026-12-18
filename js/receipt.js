@@ -65,6 +65,7 @@ async function showInvoice(bookingId) {
     '<div class="table-wrap"><table class="data"><tbody>' +
       '<tr><td>Deposit paid</td><td class="num">' + peso(b.deposit) + '</td></tr>' +
       '<tr><td>Less charges on return</td><td class="num">− ' + peso(c.total_charges) + '</td></tr>' +
+      (c.unpaid_fee ? '<tr><td>Less rental fee not paid before pick-up</td><td class="num">− ' + peso(c.unpaid_fee) + '</td></tr>' : '') +
     '</tbody><tfoot><tr><td>' + (c.balance_due > 0 ? 'Balance due from renter' : 'Refunded to renter') + '</td><td class="num">' + peso(c.balance_due > 0 ? c.balance_due : c.refundable) + '</td></tr></tfoot></table></div>';
 }
 

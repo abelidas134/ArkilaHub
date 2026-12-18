@@ -107,6 +107,9 @@ form.addEventListener('submit', async function (e) {
 
   data.vehicle_id = vehicle.vehicle_id;
   data.user_id = user.user_id;
+  // send the dates with their time zone so the server reads them correctly
+  data.pickup_date = new Date(data.pickup_date).toISOString();
+  data.return_date = new Date(data.return_date).toISOString();
 
   var btn = form.querySelector('button[type="submit"]');
   btn.disabled = true;

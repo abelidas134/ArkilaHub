@@ -436,36 +436,6 @@
 }
 
 /* ---------- my bookings ---------- */
-.tabs {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-  margin-bottom: 18px;
-}
-
-.tab {
-  padding: 8px 16px;
-  border: 1.5px solid var(--line);
-  border-radius: 999px;
-  background-color: var(--white);
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--maroon);
-  cursor: pointer;
-}
-
-.tab.active {
-  background-color: var(--maroon);
-  border-color: var(--maroon);
-  color: var(--yellow);
-}
-
-.tab .count {
-  margin-left: 4px;
-  opacity: 0.7;
-}
-
 .booking-card {
   display: grid;
   grid-template-columns: 150px 1fr auto;

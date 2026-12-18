@@ -135,14 +135,14 @@ var STAFF_NAV = [
   { group: 'Fleet' },
   { key: 'fleet', label: 'Fleet List', href: 'fleet.html', icon: 'fleet', roles: ['staff', 'admin'] },
   { key: 'maintenance', label: 'Maintenance Entry', href: 'maintenance.html', icon: 'wrench', roles: ['staff', 'admin'] },
-  { soon: true, key: 'vehicles', label: 'Vehicles & Rates', href: 'manage-vehicles.html', icon: 'tag', roles: ['admin'] },
+  { key: 'vehicles', label: 'Vehicles & Rates', href: 'manage-vehicles.html', icon: 'tag', roles: ['admin'] },
   { group: 'Reports' },
   { key: 'incident', label: 'Incident Report', href: 'incident-report.html', icon: 'alert', roles: ['staff'] },
   { key: 'incidents', label: 'Incident Reports', href: 'incident-reports.html', icon: 'alert', roles: ['admin'] },
-  { soon: true, key: 'sales', label: 'Sales Report', href: 'sales-report.html', icon: 'chart', roles: ['admin'] },
-  { soon: true, key: 'maint-report', label: 'Maintenance Cost', href: 'maintenance-report.html', icon: 'file', roles: ['admin'] },
+  { key: 'sales', label: 'Sales Report', href: 'sales-report.html', icon: 'chart', roles: ['admin'] },
+  { key: 'maint-report', label: 'Maintenance Cost', href: 'maintenance-report.html', icon: 'file', roles: ['admin'] },
   { group: 'Admin', roles: ['admin'] },
-  { soon: true, key: 'accounts', label: 'Manage Accounts', href: 'manage-accounts.html', icon: 'users', roles: ['admin'] }
+  { key: 'accounts', label: 'Manage Accounts', href: 'manage-accounts.html', icon: 'users', roles: ['admin'] }
 ];
 
 function setupSidebar(active) {

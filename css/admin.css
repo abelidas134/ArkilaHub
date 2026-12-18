@@ -130,6 +130,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
+  min-width: 230px;
 }
 
 .veh-cell img {
@@ -387,4 +388,14 @@
   font-style: normal;
   text-transform: uppercase;
   letter-spacing: 0.5px;
+}
+
+.dash-grid.wide-right {
+  grid-template-columns: 1fr 2fr;
+}
+
+@media (max-width: 1000px) {
+  .dash-grid.wide-right {
+    grid-template-columns: 1fr;
+  }
 }

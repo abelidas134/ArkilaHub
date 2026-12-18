@@ -40,7 +40,8 @@ function chargesHtml(b, c) {
       '<dt>Late return' + (c.late_hours ? ' (' + c.late_hours + ' hr × ' + peso(b.vehicle.late_fee, true) + ')' : '') + '</dt><dd>' + peso(c.late_fee) + '</dd>' +
       '<dt>Fuel' + (c.missing_fuel ? ' (' + c.missing_fuel + '/8 missing)' : '') + '</dt><dd>' + peso(c.fuel_charge) + '</dd>' +
       '<dt>Damage</dt><dd>' + peso(c.damage_charge) + '</dd>' +
-      '<dt class="total">Total charges</dt><dd class="total">' + peso(c.total_charges) + '</dd>' +
+      (c.unpaid_fee ? '<dt>Rental fee not yet paid</dt><dd>' + peso(c.unpaid_fee) + '</dd>' : '') +
+      '<dt class="total">Total charges</dt><dd class="total">' + peso(c.total_charges + (c.unpaid_fee || 0)) + '</dd>' +
       '<dt>Security deposit</dt><dd>' + peso(b.deposit) + '</dd>' +
     '</dl>' +
     '<p style="margin-top:12px" class="small">' + (owe ? 'Balance due from renter' : 'Refund to renter') + '</p>' +
@@ -58,7 +59,7 @@ function renderForm() {
     '<div class="panel-head"><div><h2 class="panel-title">' + esc(b.ref) + ' · ' + esc(b.customer.full_name) + '</h2>' +
     '<p class="small muted">' + esc(b.vehicle.brand + ' ' + b.vehicle.model) + ' (' + esc(b.vehicle.plate_no) + ') · due ' + fmtDateTime(b.return_date) +
     ' · out with ' + pr.fuel + '/8 fuel, ' + Number(pr.mileage).toLocaleString() + ' km</p></div>' + statusPill(b.rental_status) + '</div>' +
-    '<div class="grid-2" style="grid-template-columns:1.5fr 1fr">' +
+    '<div class="grid-2 wide-left">' +
       '<form id="returnForm">' +
         '<div class="form-grid">' +
           '<div class="field"><label for="at">Returned at</label><input type="datetime-local" id="at" value="' + toInputDateTime(new Date()) + '"></div>' +
@@ -103,6 +104,9 @@ function renderForm() {
     }
     try {
       var done = await apiRecordReturn(b.booking_id, rec);
+      // it is back, so take it off the "out on rent" list
+      bookings = bookings.filter(function (x) { return x.booking_id != done.booking_id; });
+      renderList();
       showSettle(done);
     } catch (error) {
       err.textContent = error.message;

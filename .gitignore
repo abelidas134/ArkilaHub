@@ -1,2 +1,16 @@
+# dependencies
 node_modules/
+
+# secrets - never commit these (NFR-03)
 .env
+backend/.env
+
+# files made while the app runs
+backend/uploads/vehicles/*
+!backend/uploads/vehicles/.gitkeep
+backend/data/*.json
+
+# editor / OS
+.DS_Store
+Thumbs.db
+.vscode/

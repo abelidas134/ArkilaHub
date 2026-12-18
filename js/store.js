@@ -8,9 +8,9 @@
 // Back-end address (used when USE_MOCK is false)
 var API = 'http://localhost:3000/api/v1';
 
-// true  = the UI runs on demo data saved in the browser (js/api.js)
-// false = api.js calls the real back-end at API
-var USE_MOCK = true;
+// false = api.js calls the real back-end at API (normal use)
+// true  = the UI runs on demo data saved in the browser, no back-end needed
+var USE_MOCK = false;
 
 // Session ends after 30 minutes without activity (NFR-05)
 var SESSION_LIMIT_MS = 30 * 60 * 1000;
@@ -89,6 +89,7 @@ function requireRole(roles) {
 // 1500 -> "₱1,500.00"   (NFR-09: peso with 2 decimals)
 function peso(amount, noDecimals) {
   var n = Number(amount || 0);
+  if (n < 0) return '−' + peso(-n, noDecimals);
   return '₱' + n.toLocaleString('en-PH', {
     minimumFractionDigits: noDecimals ? 0 : 2,
     maximumFractionDigits: noDecimals ? 0 : 2

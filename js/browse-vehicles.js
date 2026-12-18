@@ -22,6 +22,9 @@ function readFilters() {
   if (!f.from || !f.to || new Date(f.to) <= new Date(f.from)) {
     delete f.from;
     delete f.to;
+  } else {
+    f.from = new Date(f.from).toISOString();
+    f.to = new Date(f.to).toISOString();
   }
   Object.keys(f).forEach(function (k) { if (!f[k]) delete f[k]; });
   return f;

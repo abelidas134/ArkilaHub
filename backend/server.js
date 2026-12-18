@@ -1,62 +1,51 @@
+// =========================================================
+// ArkilaHub REST API  -  http://localhost:3000/api/v1
+// =========================================================
+require('dotenv').config();
+const path = require('path');
 const express = require('express');
 const cors = require('cors');
-const bcrypt = require('bcrypt');
-const mysql = require('mysql2/promise');
-
-const db = mysql.createPool({
-  host: 'localhost',
-  user: 'root',
-  password: '',        // XAMPP default is empty; use your password if you set one
-  database: 'arkila'
-});
 
 const app = express();
-app.use(cors());
-app.use(express.json());
+app.use(cors({ exposedHeaders: ['X-New-Token'] }));
+// rawBody is kept so the PayMongo webhook signature can be checked; 6 MB allows a vehicle photo
+app.use(express.json({ limit: '6mb', verify: (req, res, buf) => { req.rawBody = buf.toString(); } }));
+app.use('/uploads', express.static(path.join(__dirname, 'uploads'), { maxAge: '7d' }));
 
-app.get('/api/vehicles', async (req, res) => {
-  try {
-    const [rows] = await db.query("SELECT * FROM Vehicles WHERE status = 'available'");
-    res.json(rows);
-  } catch (err) {
-    console.error(err);
-    res.status(500).json({ message: 'Server error' });
-  }
+app.get('/api/v1/health', (req, res) => res.json({ ok: true }));
+
+app.use('/api/v1/auth', require('./routes/auth'));
+app.use('/api/v1/address', require('./routes/address'));
+app.use('/api/v1/users', require('./routes/users'));
+app.use('/api/v1/vehicles', require('./routes/vehicles'));
+app.use('/api/v1', require('./routes/maintenance'));
+app.use('/api/v1/bookings', require('./routes/bookings'));
+app.use('/api/v1', require('./routes/payments'));
+app.use('/api/v1/webhooks', require('./routes/webhooks'));
+app.use('/api/v1/reports', require('./routes/reports'));
+app.use('/api/v1/incidents', require('./routes/incidents'));
+
+app.use('/api', (req, res) => res.status(404).json({ message: 'Not found.' }));
+
+// errors: known ones (with a status) show their message; anything else is logged
+app.use((err, req, res, next) => {
+  if (err.type === 'entity.too.large') return res.status(413).json({ message: 'That upload is too big.' });
+  if (err.type === 'entity.parse.failed') return res.status(400).json({ message: 'The request could not be read.' });
+  if (err.status && err.status < 500) return res.status(err.status).json({ message: err.message });
+  if (err.status) return res.status(err.status).json({ message: err.message });
+  console.error(err);
+  res.status(500).json({ message: 'Something went wrong on the server. Please try again.' });
 });
 
-app.post('/api/register', async (req, res) => {
-  const { firstName, lastName, email, username, password } = req.body;
-  try {
-    const [existing] = await db.query(
-      'SELECT user_id FROM Users WHERE username = ? OR email = ?', [username, email]);
-    if (existing.length > 0) {
-      return res.status(400).json({ message: 'Username or email is already used' });
-    }
-    const hash = await bcrypt.hash(password, 10);
-    await db.query(
-      `INSERT INTO Users (full_name, username, email, password_hash, role, is_active)
-       VALUES (?, ?, ?, ?, 'customer', 1)`,
-      [firstName + ' ' + lastName, username, email, hash]);
-    res.json({ message: 'Account created' });
-  } catch (err) {
-    console.error(err);
-    res.status(500).json({ message: 'Server error' });
-  }
+if (!process.env.JWT_SECRET) {
+  console.error('JWT_SECRET is missing. Copy .env.example to .env and fill it in.');
+  process.exit(1);
+}
+
+const port = Number(process.env.PORT || 3000);
+app.listen(port, () => {
+  console.log('ArkilaHub API running on http://localhost:' + port + '/api/v1');
+  require('./jobs').startJobs();
 });
 
-app.post('/api/login', async (req, res) => {
-  const { username, password } = req.body;
-  try {
-    const [rows] = await db.query('SELECT * FROM Users WHERE username = ?', [username]);
-    if (rows.length === 0 || !(await bcrypt.compare(password, rows[0].password_hash))) {
-      return res.status(401).json({ message: 'Invalid username or password' });
-    }
-    const u = rows[0];
-    res.json({ user_id: u.user_id, full_name: u.full_name, role: u.role });
-  } catch (err) {
-    console.error(err);
-    res.status(500).json({ message: 'Server error' });
-  }
-});
-
-app.listen(3000, () => console.log('API running on http://localhost:3000'));
+module.exports = app;

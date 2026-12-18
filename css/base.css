@@ -1050,6 +1050,39 @@ table.data tfoot td {
 }
 
 /* =========================================================
+   TABS (pill buttons above lists)
+   ========================================================= */
+.tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.tab {
+  padding: 8px 16px;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  background-color: var(--white);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--maroon);
+  cursor: pointer;
+}
+
+.tab.active {
+  background-color: var(--maroon);
+  border-color: var(--maroon);
+  color: var(--yellow);
+}
+
+.tab .count {
+  margin-left: 4px;
+  opacity: 0.7;
+}
+
+/* =========================================================
    SUCCESS / DECLINED MESSAGE
    ========================================================= */
 .result {
@@ -1270,4 +1303,29 @@ table.data tfoot td {
 .topnav.public .btn {
   color: #000;
   margin-left: 6px;
+}
+
+/* ---------- layout variants (used instead of inline widths so phones can stack them) ---------- */
+.stats.three { grid-template-columns: repeat(3, 1fr); }
+.form-grid.three { grid-template-columns: repeat(3, 1fr); }
+.grid-2.side-form { grid-template-columns: 380px 1fr; align-items: start; }
+.grid-2.wide-left { grid-template-columns: 1.5fr 1fr; }
+.row-2.name-phone { grid-template-columns: 1.3fr 1fr; }
+
+/* let grid columns shrink so wide tables scroll inside their box instead of widening the page */
+.grid-2 > *, .grid-3 > *, .dash-grid > *, .work > *, .book-layout > *, .pay-layout > *, .stats > * {
+  min-width: 0;
+}
+
+@media (max-width: 1000px) {
+  .grid-2.side-form,
+  .grid-2.wide-left {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  .stats.three { grid-template-columns: 1fr 1fr; }
+  .form-grid.three { grid-template-columns: 1fr 1fr; }
+  .row-2.name-phone { grid-template-columns: 1fr; }
 }
